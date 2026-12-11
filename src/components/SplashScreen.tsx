@@ -103,7 +103,7 @@ export function SplashScreen({ onComplete, onSkip }: SplashScreenProps) {
           className="mt-6 text-sm md:text-base tracking-[0.4em] uppercase font-sans"
           style={{ color: "#c48b71" }}
         >
-          Oluwadunsin & Ololade
+          Ololade &amp; Oluwadunsin
         </motion.p>
 
         {/* Decorative line — bottom */}

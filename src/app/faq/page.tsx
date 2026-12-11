@@ -10,15 +10,15 @@ const faqs = [
   },
   {
     question: "What is the dress code?",
-    answer: "Please see our dedicated Dress Code page for detailed information on what to wear to both the traditional and white wedding events."
+    answer: "The official color code for #Eden'27 is White and Green. Traditional attire or formal/elegant wear in White & Green is warmly encouraged."
   },
   {
-    question: "Are children allowed?",
-    answer: "While we love your little ones, our wedding will be an adults-only event to allow everyone to relax and celebrate with us."
+    question: "Where is the venue and what time does it start?",
+    answer: "All ceremonies take place on Saturday, 20th February, 2027 at Seliat Hall, Elder Olagbenjo Street, Lagelu, Ganiyu Bello Street, Felele Road, Ibadan. Traditional Wedding starts at 9:00 AM, and Church Wedding starts at 11:00 AM."
   },
   {
-    question: "What time should I arrive?",
-    answer: "We recommend arriving at least 30 minutes before the scheduled start time of each event to allow time for parking, seating, and check-in."
+    question: "Who can I contact for R.S.V.P. or inquiries?",
+    answer: "You can reach our R.S.V.P. coordinators anytime: Dolapo (0906 449 9767), Jeffery (0902 299 2955), or Samuel (0802 847 5535)."
   },
   {
     question: "Do I need to print my registration ticket?",

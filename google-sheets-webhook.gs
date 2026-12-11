@@ -278,7 +278,7 @@ function sendGuestSeatEmail(data) {
   var subject =
     "Your Reception Seat Pass (" +
     data.seatNumber +
-    ") — Oluwadunsin & Ololade (#EDEN27)";
+    ") — Ololade & Oluwadunsin (#Eden'27)";
   var inlineImages = {};
   var qrHtml = "";
 
@@ -298,8 +298,8 @@ function sendGuestSeatEmail(data) {
     '<div style="font-family:Georgia,serif;background-color:#f9f6f0;padding:36px 16px;color:#2c241b;">' +
     '<div style="max-width:540px;margin:0 auto;background:#ffffff;border:2px solid #c48b71;border-radius:20px;padding:36px 28px;text-align:center;">' +
     '<p style="font-family:sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c48b71;margin:0 0 8px;">EDEN27 WEDDING CELEBRATION</p>' +
-    '<h1 style="font-size:30px;margin:0 0 6px;color:#2c241b;font-weight:normal;">Oluwadunsin &amp; Ololade</h1>' +
-    '<p style="font-size:14px;color:#6e5f53;margin:0 0 24px;">December 30–31, 2026 &middot; Ibadan, Oyo State</p>' +
+    '<h1 style="font-size:30px;margin:0 0 6px;color:#2c241b;font-weight:normal;">Ololade &amp; Oluwadunsin</h1>' +
+    '<p style="font-size:14px;color:#6e5f53;margin:0 0 24px;">February 20, 2027 &middot; Seliat Hall, Felele Road, Ibadan</p>' +
     '<hr style="border:none;border-top:1px solid #eaddcf;margin:20px 0;" />' +
     '<p style="font-size:16px;line-height:1.6;color:#2c241b;">Dear <strong>' +
     data.fullName +

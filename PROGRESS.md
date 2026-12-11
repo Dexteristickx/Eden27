@@ -56,6 +56,12 @@ A modern, luxury, mobile-responsive wedding invitation and event website for Olu
   - Upgraded `/admin` (showing `X / 300` Reception Seats Allocated) and `/admin/checkin` (adding Live Camera QR Scanner + instant check-in sync)
   - Created `google-sheets-webhook.gs` script for 1-minute Google Sheet & automatic Gmail E-Ticket integration
 - [x] Connected live `GOOGLE_SHEET_WEBHOOK_URL` on local and production VPS (`.env.local`), restarted PM2 (`eden27 --update-env`), and verified `200 {"success":true}` live row insertion into Google Sheet
+- [x] Phase 6 Official Invitation Card, Registry Items & Dual-Perspective Love Story Update:
+  - Updated couple names to `Ololade & Oluwadunsin`, added parents inviting (`Mr & Mrs Opatoki & Apst & Rev’d (Mrs) Olufolaju`), and updated date/times to `Saturday, February 20, 2027` (`TRAD 9:00 AM`, `Church Wedding 11:00 AM`)
+  - Updated venue everywhere to `SELIAT HALL, Elder Olagbenjo Street, Lagelu, Ganiyu Bello Street, Felele Road, Ibadan` with updated Google Map on `/travel`
+  - Updated Color Code to `White & Green` on `/dress-code` and `/schedule`, and added official RSVP contacts (`Dolapo`, `Jeffery`, `Samuel`)
+  - Built interactive 22-item `Wedding Home Registry` on `/registry` from `Ticked_Wedding_Registry_Items_and_Prices.docx`
+  - Rebuilt `/story` with dual-perspective story reader (`Ololade's Perspective` & `Oluwadunsin's Perspective`) and authentic milestones from both `.docx` files
 
 ## Key Files & Recent Modifications
 - `src/app/api/admin/guests/route.ts`: Protected server-side endpoint for Admin guest listing

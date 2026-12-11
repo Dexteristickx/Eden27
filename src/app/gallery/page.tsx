@@ -16,7 +16,7 @@ interface GalleryPhoto {
 const photos: GalleryPhoto[] = [
   {
     src: "/images/proposal/couple-portrait-1.webp",
-    caption: "Oluwadunsin & Ololade — Engaged",
+    caption: "Ololade & Oluwadunsin — Engaged",
     category: "Portraits",
     spanClass: "sm:col-span-2 lg:col-span-1 lg:row-span-2",
     aspectClass: "aspect-[3/4] h-full",

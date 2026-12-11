@@ -330,11 +330,11 @@ export default function VIPRegistration() {
                 {[
                   {
                     id: "vip-trad",
-                    label: "Traditional Wedding (Dec 30 · Ibadan)",
+                    label: "Traditional Wedding (Feb 20, 2027 · 9:00 AM)",
                   },
                   {
                     id: "vip-church",
-                    label: "Church & VIP Reception (Dec 31 · Ibadan)",
+                    label: "Church & VIP Reception (Feb 20, 2027 · 11:00 AM)",
                   },
                 ].map((evt) => (
                   <label

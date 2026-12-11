@@ -54,7 +54,7 @@ export default function TicketCardDownload({
 
       ctx.fillStyle = "#c48b71";
       ctx.font = "italic 40px Georgia, serif";
-      ctx.fillText("Oluwadunsin & Ololade", canvas.width / 2, 315);
+      ctx.fillText("Ololade & Oluwadunsin", canvas.width / 2, 315);
 
       // Divider line
       ctx.strokeStyle = "#c48b71";
@@ -118,9 +118,9 @@ export default function TicketCardDownload({
 
       // 6. Footer Date & Location
       ctx.fillStyle = "#2c241b";
-      ctx.font = "bold 30px Georgia, serif";
+      ctx.font = "bold 28px Georgia, serif";
       ctx.fillText(
-        "December 30 – 31, 2026 · Ibadan, Oyo State",
+        "February 20, 2027 · Seliat Hall, Felele Road, Ibadan",
         canvas.width / 2,
         1365
       );

@@ -64,28 +64,28 @@ export default function Travel() {
                 </div>
                 <div>
                   <h2 className="font-serif text-2xl text-foreground">
-                    Ibadan, Oyo State, Nigeria
+                    SELIAT HALL · Felele Road, Ibadan
                   </h2>
                   <p className="text-sm text-foreground/65">
-                    December 30–31, 2026 · Traditional, Church & Reception Venues
+                    February 20, 2027 · Elder Olagbenjo Street, Lagelu, Ganiyu Bello Street, Felele Road, Ibadan
                   </p>
                 </div>
               </div>
               <a
-                href="https://www.google.com/maps/place/Ibadan,+Oyo,+Nigeria"
+                href="https://www.google.com/maps/search/?api=1&query=Seliat+Hall+Felele+Road+Ibadan"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors shadow-sm self-start sm:self-auto"
               >
                 <Navigation className="w-4 h-4" />
-                <span>Open in Google Maps</span>
+                <span>Open Venue in Google Maps</span>
               </a>
             </div>
 
             <div className="w-full h-[380px] md:h-[440px] rounded-2xl overflow-hidden border border-foreground/10">
               <iframe
-                title="Ibadan, Oyo State Wedding Location Map"
-                src="https://www.google.com/maps?q=Ibadan,+Oyo+State,+Nigeria&z=12&output=embed"
+                title="Seliat Hall, Felele Road, Ibadan Wedding Venue Map"
+                src="https://www.google.com/maps?q=Seliat+Hall,+Felele+Road,+Ibadan,+Nigeria&z=15&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

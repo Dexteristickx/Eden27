@@ -108,7 +108,7 @@ export async function POST(request: Request) {
         registeredAt: guest.registered_at,
         qrCodeDataUrl,
         coupleNames: siteConfig.coupleNames,
-        weddingDate: 'December 30–31, 2026',
+        weddingDate: 'February 20, 2027',
         weddingLocation: siteConfig.weddingLocation,
       });
     }

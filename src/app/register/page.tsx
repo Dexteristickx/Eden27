@@ -104,7 +104,7 @@ export default function Register() {
               {successData.seatNumber}
             </p>
             <p className="text-xs text-foreground/60 mt-2">
-              {successData.seatCount} Seat(s) Reserved · December 31, 2026 · Ibadan
+              {successData.seatCount} Seat(s) Reserved · February 20, 2027 · Seliat Hall, Ibadan
             </p>
           </div>
 
@@ -247,11 +247,11 @@ export default function Register() {
                 {[
                   {
                     id: "evt-trad",
-                    label: "Traditional Wedding (Dec 30 · Ibadan)",
+                    label: "Traditional Wedding (Feb 20, 2027 · 9:00 AM)",
                   },
                   {
                     id: "evt-church",
-                    label: "Church & Reception (Dec 31 · Ibadan)",
+                    label: "Church & Reception (Feb 20, 2027 · 11:00 AM)",
                   },
                 ].map((evt) => (
                   <label
@@ -326,7 +326,7 @@ export default function Register() {
               <textarea
                 id="dietaryNote"
                 {...register("dietaryNote")}
-                placeholder="Any allergies, dietary preferences, or a prayer/wish for Oluwadunsin & Ololade..."
+                placeholder="Any allergies, dietary preferences, or a prayer/wish for Ololade & Oluwadunsin..."
                 rows={3}
                 className="w-full bg-background border border-foreground/20 rounded-lg px-4 py-3 focus:outline-none focus:border-primary text-foreground resize-none"
               />

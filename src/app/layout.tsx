@@ -14,10 +14,10 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL("https://eden27.com"),
   title: `${siteConfig.coupleNames} · EDEN27 Wedding`,
-  description: `You are warmly invited to celebrate the wedding of ${siteConfig.coupleNames} on December 30–31, 2026 in ${siteConfig.weddingLocation}. RSVP to receive your allocated reception seat number.`,
+  description: `Mr & Mrs Opatoki and Apst & Rev’d (Mrs) Olufolaju invite you to celebrate the wedding of ${siteConfig.coupleNames} on February 20, 2027 at Seliat Hall, Felele Road, Ibadan. RSVP to receive your allocated reception seat number.`,
   openGraph: {
-    title: `${siteConfig.coupleNames} · EDEN27 Wedding`,
-    description: `Join us in Ibadan on December 30–31, 2026 as we celebrate the union of ${siteConfig.coupleNames}. RSVP for your reception seat pass.`,
+    title: `${siteConfig.coupleNames} · #Eden'27 Wedding`,
+    description: `Join us at Seliat Hall, Felele Road, Ibadan on February 20, 2027 as we celebrate the union of ${siteConfig.coupleNames}.`,
     url: "https://eden27.com",
     siteName: "EDEN27 Wedding",
     images: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: "/images/proposal/couple-portrait-1.webp",
         width: 667,
         height: 1000,
-        alt: `${siteConfig.coupleNames} — EDEN27`,
+        alt: `${siteConfig.coupleNames} — #Eden'27`,
       },
     ],
     locale: "en_NG",
@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.coupleNames} · EDEN27 Wedding`,
-    description: `Celebrate with ${siteConfig.coupleNames} on December 30–31, 2026 in Ibadan, Nigeria.`,
+    title: `${siteConfig.coupleNames} · #Eden'27 Wedding`,
+    description: `Celebrate with ${siteConfig.coupleNames} on February 20, 2027 at Seliat Hall, Ibadan.`,
     images: ["/images/proposal/couple-portrait-1.webp"],
   },
 };

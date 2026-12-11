@@ -5,49 +5,123 @@ import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site-config";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, X, Sparkles, Heart } from "lucide-react";
+import { Play, X, Sparkles, Heart, BookOpen } from "lucide-react";
 
 const timelineEvents = [
   {
-    year: "2018",
+    year: "The Beginning",
     tag: "Chapter I",
-    title: "How We Met",
+    title: "Church Choir & The Alto/Tenor Debate",
     description:
-      "We crossed paths in Ibadan, where what began as an effortless conversation quickly turned into hours of laughter and talking about everything under the sun. From the very first day, there was an undeniable warmth and familiarity between us.",
+      "We first crossed paths at church, where Oluwadunsin played the drums and keyboard and coordinated the choir. Our very first memorable interaction was a playful disagreement over vocal parts—Ololade insisted she was a tenor, while Oluwadunsin placed her in the alto section. Neither of us knew that small encounter was the opening line of a lifelong story.",
     image: "/images/proposal/walking-in-bw.webp",
-    caption: "Hand in hand, walking into forever",
+    caption: "From a choir rehearsal to walking into forever",
   },
   {
-    year: "2020",
+    year: "Discipleship",
     tag: "Chapter II",
-    title: "The First Date & Growing Together",
+    title: "Search the Scriptures & Growing Together in Service",
     description:
-      "After months of late-night calls and deep friendship, we went on our first official date. Through every season that followed, our bond deepened—anchored in faith, shared dreams, and an unwavering commitment to one another.",
+      "A Bible assignment on the difference between wisdom, knowledge, and understanding sparked a deeper bond through mentorship and Search the Scriptures. Later, through The Youth Prays—where Ololade served as General Secretary and contributed to the media team—we built side by side in purpose, family devotions, and service.",
     image: "/images/proposal/roses-gift-bw.webp",
-    caption: "Every gesture, a quiet promise",
+    caption: "Rooted in faith, purpose, and shared service",
   },
   {
-    year: "The Proposal",
+    year: "2022 – 2023",
     tag: "Chapter III",
-    title: "The Moment She Said 'Yes!'",
+    title: "A Prayer Nudge & The Red Gown",
     description:
-      "Behind closed doors illuminated by golden 'WILL YOU MARRY ME' balloons and red roses, Oluwadunsin dropped to one knee and poured his heart out. With happy tears and a radiant smile, Ololade said a resounding 'YES!'",
+      "During fasting and prayer in 2022, Oluwadunsin sensed a quiet nudge: “Have you considered Sarah?” By 2023, our friendship deepened through honest conversations and support. Then at the October 2023 annual youth dinner, Ololade arrived in a stunning red gown—and for the first time, Oluwadunsin saw her not just as a sister in ministry, but as the woman who had captured his heart.",
+    image: "/images/proposal/loving-gaze.webp",
+    caption: "When friendship quietly blossomed into love",
+  },
+  {
+    year: "2024 & The Proposal",
+    tag: "Chapter IV",
+    title: "The Beginning of Us & She Said 'Yes!'",
+    description:
+      "In 2024, Oluwadunsin finally asked her out, and after a week of prayerful reflection, she said yes. Later, surrounded by golden 'WILL YOU MARRY ME' balloons and red roses, Oluwadunsin dropped to one knee—and with joyful tears, Ololade said a resounding 'YES!'",
     image: "/images/proposal/she-said-yes-ring.webp",
     caption: "The ring & the radiant 'Yes!'",
   },
   {
-    year: "Dec 2026",
-    tag: "Chapter IV",
-    title: "The Road to EDEN27",
+    year: "Feb 20, 2027",
+    tag: "Chapter V",
+    title: "The Road to #Eden'27 in Ibadan",
     description:
-      "Now, we step joyfully into covenant and marriage. We cannot wait to celebrate our Traditional and White Wedding surrounded by the family and friends who have loved and supported us along the way.",
+      "Before we became lovers, we became part of each other's becoming. On Saturday, February 20, 2027 at Seliat Hall, Felele Road, Ibadan, we step joyfully into covenant as husband and wife—celebrating a story written by God.",
     image: "/images/proposal/marry-me-wide-1.webp",
-    caption: "Oluwadunsin & Ololade · #EDEN27",
+    caption: "Ololade & Oluwadunsin · #Eden'27",
+  },
+];
+
+const hisPerspective = [
+  {
+    heading: "The Beginning",
+    paragraphs: [
+      "I met Sarah at church, one of the churches my dad was privileged to pastor. She had recently given her life to Christ and lived close to the church. I occasionally visited to help my dad and was involved in the music ministry, playing the drums and keyboard and singing in the choir. Our first interaction was a playful disagreement about her vocal part: she insisted she was a tenor, while I believed she was an alto. I eventually placed her in the alto section. Neither of us knew then that this small encounter was the beginning of a much longer story.",
+      "When my dad later started his own church, Sarah moved along with the congregation and joined the choir. We were not particularly close, and I understand that she initially thought I was proud because of my strictness and approach to discipline.",
+    ],
+  },
+  {
+    heading: "Growing Together in Service",
+    paragraphs: [
+      "As I became more involved in the music ministry, I began teaching, asking questions and challenging members to grow. I later started Search the Scriptures, a Bible-study group that gave us room to study God's Word, ask questions and learn together. Sarah became an important part of the work. She was organised, dependable and willing to take responsibility, often helping me keep track of schedules and tasks.",
+      "After my national service, I sensed God leading me to start The Youth Prays, a prayer platform focused on strengthening and edifying young people. Sarah served as the youth General Secretary and also contributed her design skills to the media team. We worked closely, building the ministry and serving the church. I admired her sincerity, eagerness to learn and commitment. I also noticed her generosity. She gave freely, even when she did not have much, and those seemingly small acts gradually made an impression on me.",
+    ],
+  },
+  {
+    heading: "A Friendship Takes Shape",
+    paragraphs: [
+      "At first, I did not see Sarah romantically. I had experienced a relationship that did not work out, and I had become fearful of relationships and marriage. During a period of fasting and prayer in 2022, however, I sensed a nudge to pay attention to her. The thought that came to me was, “Have you considered Sarah?” I did not act on it then; we were not yet close enough for me to understand what it might mean.",
+      "In 2023, our friendship deepened. We had conversations about relationships, marriage and our fears, and we began sharing more of our personal lives. I also became increasingly interested in her academic progress and wanted to support her as she approached the end of her undergraduate studies. Helping her through that season gave us more opportunities to talk, spend time together and understand each other. Somewhere along the way, my feelings began to change.",
+    ],
+  },
+  {
+    heading: "The Red Gown & The Beginning of Us",
+    paragraphs: [
+      "One moment remains especially vivid. During our annual youth programme in October 2023, the second day included a dinner. Sarah arrived wearing a beautiful red gown. I had known her for years, but that evening I saw her differently. I was captivated by her beauty, and it was the first time I told her she looked beautiful. I realised that what I felt had moved beyond friendship. I also remembered the impression I had received during prayer the previous year.",
+      "By 2024, Sarah and I had grown very close. We had built a friendship through ministry, conversations, shared responsibilities and the ordinary experiences of life. I eventually asked her out, and after a week, she said yes. Looking back, I find it remarkable that our story did not begin with romantic attraction—before I recognised my feelings, I had already seen her character: her sincerity, generosity, willingness to grow and commitment to God.",
+    ],
+  },
+];
+
+const herPerspective = [
+  {
+    heading: "A Story Written by God",
+    paragraphs: [
+      "Our story began in church, long before either of us imagined that we would one day become life partners. We first crossed paths through church activities, especially the choir, where he coordinated rehearsals. One of our earliest memorable encounters was a playful disagreement about whether I was an alto or a tenor singer. He insisted I was an alto; I was convinced otherwise! It was a small moment, but one of many ordinary encounters that would later become precious memories.",
+      "At first, we were hardly close. I knew him as the pastor’s son, a brother in church who seemed rather distant and, if I am honest, a little too proud for my liking. My friendship with his sister, Dami, gradually brought us into closer circles. We sang together, shared music, attended church activities and built the kind of familiarity that takes time.",
+    ],
+  },
+  {
+    heading: "Mentorship, Discipleship & Purpose",
+    paragraphs: [
+      "A turning point came when he gave me a Bible assignment: to study the difference between wisdom, knowledge and understanding. I took it seriously, searched the Scriptures and returned with my findings. His encouragement made me feel seen as a learner and stirred an even deeper desire to grow in God’s Word. Over time, the person I had once viewed from a distance became someone I respected as a mentor and, eventually, a big brother.",
+      "That relationship grew through discipleship and service in Search the Scriptures and later in The Youth Prays, where I served as his personal assistant and General Secretary of the youth executive. During the COVID period, I also spent time with his family—the morning devotion and long teaching sessions became treasured memories, and the warmth of that home meant a great deal to me.",
+    ],
+  },
+  {
+    heading: "From Purpose to Affection",
+    paragraphs: [
+      "For a long time, I understood my place in his life through the language of purpose, discipleship and service. I simply wanted to become someone dependable—one of the strong pillars God could raise to support the vision. Along the way, his counsel also shaped how I saw myself and the woman I was becoming, speaking to me about carrying myself with dignity, growing in maturity and recognising my worth.",
+      "Our friendship deepened through conversations, laughter, shared responsibilities, disagreements and difficult seasons. Somewhere along the way, admiration grew into affection. I was careful with those feelings because I valued our friendship and the work we shared.",
+    ],
+  },
+  {
+    heading: "In God's Time",
+    paragraphs: [
+      "By 2023 and into 2024, the nature of our friendship was beginning to change. Our conversations became more personal, and moments that might once have seemed ordinary began to carry a different meaning. Eventually came the moment when a yes opened the door to a new chapter—one neither of us could have fully planned at the beginning.",
+      "Before we became lovers, we became part of each other’s becoming. And in His own time, God turned a story that began with purpose into a beautiful story of love.",
+    ],
   },
 ];
 
 export default function OurStory() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [activePerspective, setActivePerspective] = useState<"her" | "his">("her");
+
+  const activeSections = activePerspective === "his" ? hisPerspective : herPerspective;
 
   return (
     <div className="min-h-screen bg-background py-20 px-4 sm:px-6 lg:px-8">
@@ -60,13 +134,14 @@ export default function OurStory() {
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs uppercase tracking-[0.25em] font-sans mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Our Love Story
+            <Sparkles className="w-3.5 h-3.5" /> A Story Written by God
           </div>
           <h1 className="text-4xl md:text-6xl font-serif text-foreground mb-4">
             {siteConfig.coupleNames}
           </h1>
           <p className="text-lg md:text-xl text-foreground/75 max-w-2xl mx-auto text-balance">
-            From our very first conversation to the moment she said yes—a glimpse into the journey leading to <span className="text-primary font-semibold">EDEN27</span>.
+            From a playful choir debate to years of discipleship, service, and grace—read how God wove our story toward{" "}
+            <span className="text-primary font-semibold">#Eden&apos;27</span>.
           </p>
         </motion.div>
 
@@ -75,7 +150,7 @@ export default function OurStory() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15 }}
-          className="mb-28"
+          className="mb-24"
         >
           <div className="glass-card rounded-[2.5rem] p-6 md:p-12 shadow-2xl border border-primary/15 relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -84,7 +159,7 @@ export default function OurStory() {
                 <div className="relative aspect-[4/5] w-full rounded-t-full rounded-b-3xl overflow-hidden shadow-xl border-4 border-white/80">
                   <Image
                     src="/images/proposal/couple-portrait-1.webp"
-                    alt="Oluwadunsin and Ololade portrait"
+                    alt="Ololade and Oluwadunsin portrait"
                     fill
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover"
@@ -93,7 +168,7 @@ export default function OurStory() {
                 </div>
                 <div className="bg-background/80 rounded-2xl p-5 border border-primary/15 text-center">
                   <p className="font-serif italic text-lg text-foreground/90">
-                    “Two souls, one grace-filled journey toward forever.”
+                    “Before we became lovers, we became part of each other’s becoming.”
                   </p>
                 </div>
               </div>
@@ -159,7 +234,7 @@ export default function OurStory() {
                 <div className="relative aspect-[4/5] w-full rounded-3xl overflow-hidden shadow-xl border-4 border-white/80">
                   <Image
                     src="/images/proposal/couple-portrait-2.webp"
-                    alt="Oluwadunsin and Ololade close portrait"
+                    alt="Ololade and Oluwadunsin close portrait"
                     fill
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover"
@@ -167,6 +242,80 @@ export default function OurStory() {
                 </div>
               </div>
             </div>
+          </div>
+        </motion.section>
+
+        {/* Dual-Perspective Full Story Reader */}
+        <motion.section
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-28"
+        >
+          <div className="glass-card rounded-[2.5rem] p-6 md:p-12 shadow-xl border border-primary/15">
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center gap-2 text-primary text-xs uppercase tracking-[0.25em] font-sans mb-3">
+                <BookOpen className="w-4 h-4" /> In Our Own Words
+              </div>
+              <h2 className="text-3xl md:text-4xl font-serif text-foreground mb-6">
+                How We Met — Two Perspectives
+              </h2>
+
+              <div className="inline-flex p-1.5 rounded-full bg-background border border-primary/20 shadow-inner">
+                <button
+                  type="button"
+                  onClick={() => setActivePerspective("her")}
+                  className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer ${
+                    activePerspective === "her"
+                      ? "bg-primary text-white shadow-md"
+                      : "text-foreground/75 hover:text-foreground"
+                  }`}
+                >
+                  Ololade&apos;s Perspective (Sarah)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActivePerspective("his")}
+                  className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer ${
+                    activePerspective === "his"
+                      ? "bg-primary text-white shadow-md"
+                      : "text-foreground/75 hover:text-foreground"
+                  }`}
+                >
+                  Oluwadunsin&apos;s Perspective
+                </button>
+              </div>
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activePerspective}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3 }}
+                className="grid md:grid-cols-2 gap-8"
+              >
+                {activeSections.map((section) => (
+                  <div
+                    key={section.heading}
+                    className="bg-background/70 rounded-2xl p-6 md:p-8 border border-foreground/10 space-y-4"
+                  >
+                    <h3 className="text-2xl font-serif text-primary">
+                      {section.heading}
+                    </h3>
+                    {section.paragraphs.map((p, idx) => (
+                      <p
+                        key={idx}
+                        className="text-foreground/85 leading-relaxed text-base"
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </motion.section>
 
@@ -181,7 +330,7 @@ export default function OurStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.7 }}
-                className={`grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center`}
+                className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center"
               >
                 <div
                   className={`md:col-span-6 ${
@@ -240,7 +389,7 @@ export default function OurStory() {
             Explore All Our Proposal Moments
           </h3>
           <p className="text-foreground/75 mb-6 max-w-xl mx-auto">
-            View our curated collection of portraits from the proposal or reserve your seat for December 30–31, 2026.
+            View our curated collection of portraits from the proposal or reserve your seat for February 20, 2027 in Ibadan.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link

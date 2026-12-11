@@ -1,95 +1,124 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Scissors, Palette, ShoppingBag, PhoneCall } from "lucide-react";
+import { Palette, PhoneCall, Sparkles, Shirt } from "lucide-react";
+import { siteConfig } from "@/config/site-config";
 
 export default function DressCode() {
   return (
     <div className="min-h-screen bg-background py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-5xl font-serif text-primary mb-4">Dress Code & Aso-Ebi</h1>
+          <h1 className="text-4xl md:text-5xl font-serif text-primary mb-4">
+            Dress Code &amp; Color Palette
+          </h1>
           <p className="text-lg text-foreground/80 max-w-2xl mx-auto">
-            We can't wait to see you looking your best! Here are the details for our wedding attire.
+            We can&apos;t wait to see you looking radiant! The official color code for{" "}
+            <strong>#Eden&apos;27</strong> on February 20, 2027 is{" "}
+            <strong>White and Green</strong>.
           </p>
         </motion.div>
 
-        <div className="grid gap-12">
-          {/* Aso-Ebi Details */}
+        <div className="grid gap-10">
+          {/* Official Color Code Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="glass-card rounded-3xl p-8 shadow-xl relative overflow-hidden"
+            className="glass-card rounded-3xl p-8 md:p-10 shadow-xl relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full -z-10" />
-            
-            <h2 className="text-3xl font-serif text-foreground mb-8 flex items-center gap-3">
-              <Scissors className="w-8 h-8 text-primary" />
-              Traditional Wedding (Aso-Ebi)
-            </h2>
-            
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="space-y-6">
+            <div className="flex items-center gap-3 mb-6">
+              <Palette className="w-7 h-7 text-primary" />
+              <h2 className="text-3xl font-serif text-foreground">
+                Color of the Day: White &amp; Green
+              </h2>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6 mb-8">
+              <div className="flex items-center gap-4 bg-white/80 p-5 rounded-2xl border border-foreground/10">
+                <div className="w-14 h-14 rounded-full bg-white border-2 border-foreground/20 shadow-inner shrink-0" />
                 <div>
-                  <h3 className="text-xl font-medium mb-2 flex items-center gap-2">
-                    <Palette className="w-5 h-5 text-primary" />
-                    Colors
+                  <h3 className="font-serif text-xl font-semibold text-foreground">
+                    Crisp White
                   </h3>
-                  <p className="text-foreground/80">Emerald Green and Gold. The gele (headtie) color is Champagne Gold.</p>
-                </div>
-                
-                <div>
-                  <h3 className="text-xl font-medium mb-2 flex items-center gap-2">
-                    <ShoppingBag className="w-5 h-5 text-primary" />
-                    Fabric Options
-                  </h3>
-                  <ul className="list-disc list-inside text-foreground/80 space-y-1">
-                    <li>Premium Lace (₦50,000)</li>
-                    <li>Ankara + Gele Package (₦35,000)</li>
-                    <li>Men's Atiku/Agbada Fabric (₦40,000)</li>
-                  </ul>
+                  <p className="text-sm text-foreground/70">
+                    Pure white, ivory, or cream accents for a timeless editorial look.
+                  </p>
                 </div>
               </div>
 
-              <div className="bg-background/80 p-6 rounded-2xl border border-foreground/10">
-                <h3 className="text-lg font-medium mb-4 flex items-center gap-2">
-                  <PhoneCall className="w-5 h-5 text-primary" />
-                  Purchase & Contact
-                </h3>
-                <p className="text-foreground/80 mb-4">
-                  To purchase your Aso-Ebi package, please make payment to the account below and send your receipt via WhatsApp to our coordinator.
-                </p>
-                <div className="space-y-2 text-sm">
-                  <p><strong>Bank:</strong> Guaranty Trust Bank (GTB)</p>
-                  <p><strong>Account Name:</strong> Wedding Planner Inc.</p>
-                  <p><strong>Account Number:</strong> 0123456789</p>
-                  <p className="pt-2"><strong>WhatsApp:</strong> +234 800 000 0000</p>
+              <div className="flex items-center gap-4 bg-white/80 p-5 rounded-2xl border border-foreground/10">
+                <div className="w-14 h-14 rounded-full bg-[#155e3b] border-2 border-white shadow-md shrink-0" />
+                <div>
+                  <h3 className="font-serif text-xl font-semibold text-foreground">
+                    Rich Green
+                  </h3>
+                  <p className="text-sm text-foreground/70">
+                    Emerald or forest green touches across Aso-Oke, gele, fila, or evening wear.
+                  </p>
                 </div>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-background/70 p-6 rounded-2xl border border-foreground/10 space-y-3">
+                <h3 className="text-xl font-serif font-semibold flex items-center gap-2 text-foreground">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  Traditional Wedding (9:00 AM)
+                </h3>
+                <p className="text-foreground/80 text-sm leading-relaxed">
+                  <strong>Attire:</strong> Elegant Nigerian traditional attire in{" "}
+                  <strong>White &amp; Green</strong> (Lace, Ankara, Agbada, or Kaftan with green gele/fila).
+                </p>
+              </div>
+
+              <div className="bg-background/70 p-6 rounded-2xl border border-foreground/10 space-y-3">
+                <h3 className="text-xl font-serif font-semibold flex items-center gap-2 text-foreground">
+                  <Shirt className="w-5 h-5 text-primary" />
+                  Church &amp; Reception (11:00 AM)
+                </h3>
+                <p className="text-foreground/80 text-sm leading-relaxed">
+                  <strong>Attire:</strong> Formal gowns, chic cocktail dresses, tailored suits, or elevated native wear in{" "}
+                  <strong>White &amp; Green</strong>.
+                </p>
               </div>
             </div>
           </motion.div>
 
-          {/* White Wedding Details */}
+          {/* R.S.V.P. & Dress Code Inquiries */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="glass-card rounded-3xl p-8 shadow-xl relative overflow-hidden"
           >
-            <h2 className="text-3xl font-serif text-foreground mb-6">Church & Reception</h2>
-            <div className="space-y-4 text-foreground/80">
-              <p>
-                <strong>Ladies:</strong> Formal evening gowns or elegant cocktail dresses. Please avoid wearing white or ivory.
-              </p>
-              <p>
-                <strong>Gentlemen:</strong> Formal suits or tuxedos. Native attire is also completely welcome for the reception!
-              </p>
+            <h2 className="text-2xl font-serif text-foreground mb-4 flex items-center gap-3">
+              <PhoneCall className="w-6 h-6 text-primary" />
+              R.S.V.P. &amp; Attire Inquiries
+            </h2>
+            <p className="text-foreground/80 mb-6 text-sm">
+              For questions about the dress code, seating, or directions to Seliat Hall, please reach out to any of our R.S.V.P. coordinators:
+            </p>
+            <div className="grid sm:grid-cols-3 gap-4">
+              {siteConfig.rsvpContacts.map((c) => (
+                <a
+                  key={c.name}
+                  href={`tel:${c.phone.replace(/\s+/g, "")}`}
+                  className="bg-background/80 hover:bg-white p-4 rounded-2xl border border-foreground/10 transition-colors text-center"
+                >
+                  <p className="font-serif text-lg font-semibold text-foreground">
+                    {c.name}
+                  </p>
+                  <p className="text-primary font-mono text-sm mt-1">
+                    {c.phone}
+                  </p>
+                </a>
+              ))}
             </div>
           </motion.div>
         </div>

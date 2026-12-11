@@ -63,8 +63,11 @@ export default function Home() {
           transition={{ duration: 1.2, ease: "easeOut" }}
           className="z-10 mt-16"
         >
-          <p className="text-sm md:text-base tracking-[0.3em] uppercase text-[#f9f6f0]/90 mb-6 font-sans">
-            You are warmly invited to
+          <p className="text-xs md:text-sm tracking-[0.28em] uppercase text-[#f9f6f0]/90 mb-3 font-sans">
+            {siteConfig.parentsInviting}
+          </p>
+          <p className="text-sm md:text-base tracking-[0.3em] uppercase text-[#f9f6f0]/80 mb-6 font-sans">
+            Invite You to the Wedding Ceremony of Their Beloved Children
           </p>
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-serif text-[#f9f6f0] mb-8 leading-tight tracking-tight drop-shadow-xl">
             {siteConfig.coupleNames}
@@ -157,10 +160,10 @@ export default function Home() {
                   Relive the Moment Everything Changed
                 </h2>
                 <p className="text-foreground/80 text-lg leading-relaxed">
-                  Before the bells ring in December, take a peek inside our
+                  Before the bells ring in February, take a peek inside our
                   intimate proposal—the heartfelt words, the ring, and the
                   unforgettable &ldquo;Yes!&rdquo; that set{" "}
-                  <span className="text-primary font-semibold">EDEN27</span> in
+                  <span className="text-primary font-semibold">#Eden&apos;27</span> in
                   motion.
                 </p>
 
@@ -168,7 +171,7 @@ export default function Home() {
                   <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-2 border-white/80">
                     <Image
                       src="/images/proposal/couple-portrait-1.webp"
-                      alt="Oluwadunsin & Ololade Portrait"
+                      alt="Ololade & Oluwadunsin Portrait"
                       fill
                       sizes="(max-width: 768px) 50vw, 25vw"
                       className="object-cover"
@@ -244,9 +247,9 @@ export default function Home() {
       <section className="py-12 px-4 bg-background border-t border-primary/10">
         <div className="max-w-4xl mx-auto">
           <CountdownTimer
-            targetDate="2026-12-30T13:00:00+01:00"
+            targetDate="2027-02-20T09:00:00+01:00"
             label="Traditional Wedding"
-            sublabel="December 30, 2026 · 1:00 PM · Ibadan"
+            sublabel="February 20, 2027 · 9:00 AM · Seliat Hall, Ibadan"
             accentColor="#c48b71"
           />
 
@@ -258,9 +261,9 @@ export default function Home() {
           </div>
 
           <CountdownTimer
-            targetDate="2026-12-31T10:00:00+01:00"
+            targetDate="2027-02-20T11:00:00+01:00"
             label="Church Wedding & Reception"
-            sublabel="December 31, 2026 · 10:00 AM · Ibadan"
+            sublabel="February 20, 2027 · 11:00 AM · Seliat Hall, Ibadan"
             accentColor="#2c241b"
           />
         </div>
