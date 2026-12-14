@@ -9,12 +9,36 @@ import { CalendarDays, MapPin, Play, X, Sparkles, ArrowRight } from "lucide-reac
 import CountdownTimer from "@/components/CountdownTimer";
 
 const HERO_IMAGES = [
-  "/images/hero-1.png",
-  "/images/hero-2.png",
-  "/images/hero-3.png",
-  "/images/hero-4.png",
-  "/images/hero-5.png",
-  "/images/hero-6.png",
+  {
+    src: "/images/proposal/marry-me-wide-1.webp",
+    alt: "Ololade & Oluwadunsin — The Proposal",
+    position: "object-center",
+  },
+  {
+    src: "/images/proposal/couple-portrait-1.webp",
+    alt: "Ololade & Oluwadunsin Portrait",
+    position: "object-top",
+  },
+  {
+    src: "/images/proposal/walking-in-bw.webp",
+    alt: "Ololade & Oluwadunsin Hand in Hand",
+    position: "object-center",
+  },
+  {
+    src: "/images/proposal/she-said-yes-ring.webp",
+    alt: "She Said Yes — The Engagement Ring",
+    position: "object-top",
+  },
+  {
+    src: "/images/proposal/marry-me-wide-2.webp",
+    alt: "Ololade & Oluwadunsin Smiling Together",
+    position: "object-center",
+  },
+  {
+    src: "/images/proposal/couple-portrait-2.webp",
+    alt: "Ololade & Oluwadunsin Close Portrait",
+    position: "object-top",
+  },
 ];
 
 export default function Home() {
@@ -32,26 +56,41 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="relative w-full h-[95vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
-        {/* Full screen background image placeholder */}
+        {/* Full screen background image carousel — layered for zero-blank crossfade */}
         <div className="absolute inset-0 -z-10 bg-[#2c241b]">
-          <AnimatePresence>
-            <motion.div
-              key={currentImageIndex}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={HERO_IMAGES[currentImageIndex]}
-                alt={`Hero Background ${currentImageIndex + 1}`}
-                fill
-                className="object-cover opacity-80 mix-blend-multiply"
-                priority
-              />
-            </motion.div>
-          </AnimatePresence>
+          {HERO_IMAGES.map((img, idx) => {
+            const isActive = idx === currentImageIndex;
+            const isPrevious =
+              idx === (currentImageIndex - 1 + HERO_IMAGES.length) % HERO_IMAGES.length;
+
+            return (
+              <motion.div
+                key={img.src}
+                initial={false}
+                animate={{
+                  opacity: isActive ? 1 : 0,
+                  scale: isActive ? 1.05 : 1,
+                }}
+                transition={{
+                  opacity: { duration: 1.4, ease: "easeInOut" },
+                  scale: { duration: 8, ease: "easeOut" },
+                }}
+                style={{
+                  zIndex: isActive ? 2 : isPrevious ? 1 : 0,
+                }}
+                className="absolute inset-0 pointer-events-none"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="100vw"
+                  className={`object-cover ${img.position} opacity-85 mix-blend-multiply`}
+                  priority={idx < 2}
+                />
+              </motion.div>
+            );
+          })}
           <div className="absolute inset-0 bg-gradient-to-t from-background via-black/40 to-black/40 z-10" />
           {/* Subtle warm overlay to enhance champagne/terracotta feel */}
           <div className="absolute inset-0 bg-[#f9f6f0]/5 mix-blend-overlay z-10" />
