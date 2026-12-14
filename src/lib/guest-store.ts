@@ -1,5 +1,3 @@
-import fs from 'fs';
-import path from 'path';
 import crypto from 'crypto';
 
 export interface PlusOne {
@@ -23,11 +21,6 @@ export interface GuestRecord {
   registered_at: string;
 }
 
-interface GuestStoreData {
-  nextSeatIndex: number;
-  guests: GuestRecord[];
-}
-
 export const MAX_RECEPTION_SEATS = Number(
   process.env.RECEPTION_SEAT_CAPACITY || 300
 );
@@ -39,40 +32,14 @@ const DEFAULT_VIP_CODES: Record<string, { label: string; maxUses: number }> = {
   GROOM27: { label: "Groom's Special VIP", maxUses: 30 },
 };
 
-function getDataFilePath(): string {
-  const dataDir = path.join(process.cwd(), 'data');
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
-  }
-  return path.join(dataDir, 'guests.json');
-}
+// In-memory fallback only when GOOGLE_SHEET_WEBHOOK_URL is not configured
+const memoryGuests: GuestRecord[] = [];
+let memoryNextSeat = 1;
 
-function readStore(): GuestStoreData {
-  try {
-    const filePath = getDataFilePath();
-    if (!fs.existsSync(filePath)) {
-      return { nextSeatIndex: 1, guests: [] };
-    }
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    const parsed = JSON.parse(raw);
-    return {
-      nextSeatIndex: Number(parsed.nextSeatIndex || 1),
-      guests: Array.isArray(parsed.guests) ? parsed.guests : [],
-    };
-  } catch (err) {
-    console.error('Error reading guest store:', err);
-    return { nextSeatIndex: 1, guests: [] };
-  }
-}
-
-function writeStore(store: GuestStoreData): void {
-  const filePath = getDataFilePath();
-  fs.writeFileSync(filePath, JSON.stringify(store, null, 2), 'utf-8');
-}
-
-export function getAllocatedSeatsCount(guests?: GuestRecord[]): number {
-  const list = guests ?? readStore().guests;
-  return list.reduce((sum, g) => sum + (Number(g.seat_count) || 1), 0);
+function getWebhookUrl(): string | null {
+  const url = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  if (!url || url.includes('placeholder')) return null;
+  return url;
 }
 
 export function verifyLocalVipCode(rawCode: string): {
@@ -85,20 +52,10 @@ export function verifyLocalVipCode(rawCode: string): {
   if (!config) {
     return { valid: false, error: 'Invalid VIP access code.' };
   }
-  const store = readStore();
-  const usedCount = store.guests.filter(
-    (g) => (g.vip_code_used || '').toUpperCase() === code
-  ).length;
-  if (usedCount >= config.maxUses) {
-    return {
-      valid: false,
-      error: 'This VIP code has reached its maximum usage limit.',
-    };
-  }
   return { valid: true, label: config.label };
 }
 
-export function registerGuestInStore(input: {
+export async function registerGuestInStore(input: {
   fullName: string;
   phone: string;
   email?: string;
@@ -107,53 +64,18 @@ export function registerGuestInStore(input: {
   plusOnes?: PlusOne[];
   dietaryNote?: string;
   vipCode?: string | null;
-}): {
+}): Promise<{
   guest: GuestRecord;
   alreadyRegistered: boolean;
   totalSeatsAllocated: number;
   maxSeats: number;
-} {
-  const store = readStore();
-  const normalizedPhone = input.phone.replace(/\s+/g, '');
-  const normalizedEmail = (input.email || '').trim().toLowerCase();
-
-  // Check if guest already registered by phone or email so we don't double-allocate out of 300 seats
-  const existing = store.guests.find(
-    (g) =>
-      g.phone.replace(/\s+/g, '') === normalizedPhone ||
-      (normalizedEmail && g.email.toLowerCase() === normalizedEmail)
-  );
-
-  if (existing) {
-    return {
-      guest: existing,
-      alreadyRegistered: true,
-      totalSeatsAllocated: getAllocatedSeatsCount(store.guests),
-      maxSeats: MAX_RECEPTION_SEATS,
-    };
-  }
-
+}> {
   const validPlusOnes = (input.plusOnes || []).filter(
     (p) => p && typeof p.name === 'string' && p.name.trim().length > 0
   );
   const partySize = 1 + validPlusOnes.length;
-
-  const currentAllocated = getAllocatedSeatsCount(store.guests);
-  const remaining = MAX_RECEPTION_SEATS - currentAllocated;
-
-  if (remaining <= 0) {
-    throw new Error(
-      `Reception seating is now full (${MAX_RECEPTION_SEATS}/${MAX_RECEPTION_SEATS} seats allocated).`
-    );
-  }
-
-  if (partySize > remaining) {
-    throw new Error(
-      `Only ${remaining} reception seat(s) remaining out of ${MAX_RECEPTION_SEATS}. Please reduce your plus-ones.`
-    );
-  }
-
   const guestType = input.guestType === 'vip' ? 'vip' : 'general';
+
   if (guestType === 'vip' && input.vipCode) {
     const check = verifyLocalVipCode(input.vipCode);
     if (!check.valid) {
@@ -161,18 +83,56 @@ export function registerGuestInStore(input: {
     }
   }
 
-  const prefix = guestType === 'vip' ? 'VIP' : 'R';
-  const startSeat = store.nextSeatIndex;
-  const endSeat = startSeat + partySize - 1;
+  const webhookUrl = getWebhookUrl();
+  const guestId = crypto.randomUUID();
+  const registeredAt = new Date().toISOString();
 
-  const formatNum = (n: number) => String(n).padStart(3, '0');
+  if (webhookUrl) {
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'register',
+        id: guestId,
+        seatCount: partySize,
+        fullName: input.fullName.trim(),
+        phone: input.phone.trim(),
+        email: (input.email || '').trim(),
+        guestType: guestType.toUpperCase(),
+        eventsAttending: (input.eventsAttending || []).join(', '),
+        plusOnesCount: validPlusOnes.length,
+        plusOnesNames: validPlusOnes.map((p) => p.name).join(', '),
+        dietaryNote: (input.dietaryNote || '').trim(),
+        vipCodeUsed: input.vipCode ? input.vipCode.trim().toUpperCase() : '',
+        registeredAt,
+      }),
+    });
+
+    const data = await res.json();
+    if (!data.success) {
+      throw new Error(data.error || 'Could not allocate reception seat.');
+    }
+
+    return {
+      guest: data.guest,
+      alreadyRegistered: Boolean(data.alreadyRegistered),
+      totalSeatsAllocated: Number(data.totalSeatsAllocated || partySize),
+      maxSeats: Number(data.maxSeats || MAX_RECEPTION_SEATS),
+    };
+  }
+
+  // Fallback for local dev without GOOGLE_SHEET_WEBHOOK_URL
+  const prefix = guestType === 'vip' ? 'VIP' : 'R';
+  const startSeat = memoryNextSeat;
+  const endSeat = startSeat + partySize - 1;
+  const pad = (n: number) => String(n).padStart(3, '0');
   const seatNumber =
     partySize === 1
-      ? `${prefix}-${formatNum(startSeat)}`
-      : `${prefix}-${formatNum(startSeat)} to ${prefix}-${formatNum(endSeat)}`;
+      ? `${prefix}-${pad(startSeat)}`
+      : `${prefix}-${pad(startSeat)} to ${prefix}-${pad(endSeat)}`;
 
   const newGuest: GuestRecord = {
-    id: crypto.randomUUID(),
+    id: guestId,
     full_name: input.fullName.trim(),
     phone: input.phone.trim(),
     email: (input.email || '').trim(),
@@ -185,68 +145,101 @@ export function registerGuestInStore(input: {
     vip_code_used: input.vipCode ? input.vipCode.trim().toUpperCase() : null,
     checked_in: false,
     checked_in_at: null,
-    registered_at: new Date().toISOString(),
+    registered_at: registeredAt,
   };
 
-  store.nextSeatIndex = endSeat + 1;
-  store.guests.unshift(newGuest);
-  writeStore(store);
+  memoryNextSeat = endSeat + 1;
+  memoryGuests.unshift(newGuest);
 
   return {
     guest: newGuest,
     alreadyRegistered: false,
-    totalSeatsAllocated: currentAllocated + partySize,
+    totalSeatsAllocated: memoryGuests.reduce((s, g) => s + g.seat_count, 0),
     maxSeats: MAX_RECEPTION_SEATS,
   };
 }
 
-export function listGuestsFromStore(): {
+export async function listGuestsFromStore(): Promise<{
   guests: GuestRecord[];
   totalSeatsAllocated: number;
   maxSeats: number;
-} {
-  const store = readStore();
+}> {
+  const webhookUrl = getWebhookUrl();
+  if (webhookUrl) {
+    const res = await fetch(`${webhookUrl}?action=list`, {
+      cache: 'no-store',
+    });
+    const data = await res.json();
+    return {
+      guests: Array.isArray(data.guests) ? data.guests : [],
+      totalSeatsAllocated: Number(data.totalSeatsAllocated || 0),
+      maxSeats: Number(data.maxSeats || MAX_RECEPTION_SEATS),
+    };
+  }
+
   return {
-    guests: store.guests,
-    totalSeatsAllocated: getAllocatedSeatsCount(store.guests),
+    guests: memoryGuests,
+    totalSeatsAllocated: memoryGuests.reduce((s, g) => s + g.seat_count, 0),
     maxSeats: MAX_RECEPTION_SEATS,
   };
 }
 
-export function searchGuestInStore(rawQuery: string): GuestRecord | null {
-  const q = (rawQuery || '').trim().toLowerCase();
+export async function searchGuestInStore(
+  rawQuery: string
+): Promise<GuestRecord | null> {
+  const q = (rawQuery || '').trim();
   if (!q) return null;
-  const store = readStore();
+
+  const webhookUrl = getWebhookUrl();
+  if (webhookUrl) {
+    const res = await fetch(
+      `${webhookUrl}?action=search&q=${encodeURIComponent(q)}`,
+      { cache: 'no-store' }
+    );
+    const data = await res.json();
+    return data.guest || null;
+  }
+
+  const lower = q.toLowerCase();
   return (
-    store.guests.find(
+    memoryGuests.find(
       (g) =>
-        g.id.toLowerCase() === q ||
-        g.seat_number.toLowerCase() === q ||
-        g.seat_number.toLowerCase().includes(q) ||
-        g.full_name.toLowerCase().includes(q) ||
-        g.phone.replace(/\s+/g, '').includes(q.replace(/\s+/g, ''))
+        g.id.toLowerCase() === lower ||
+        g.seat_number.toLowerCase().includes(lower) ||
+        g.full_name.toLowerCase().includes(lower)
     ) || null
   );
 }
 
-export function checkInGuestInStore(guestId: string): GuestRecord | null {
-  const store = readStore();
-  const idx = store.guests.findIndex((g) => g.id === guestId);
+export async function checkInGuestInStore(
+  guestId: string
+): Promise<GuestRecord | null> {
+  const webhookUrl = getWebhookUrl();
+  if (webhookUrl) {
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'checkin',
+        id: guestId,
+      }),
+    });
+    const data = await res.json();
+    return data.guest || null;
+  }
+
+  const idx = memoryGuests.findIndex((g) => g.id === guestId);
   if (idx === -1) return null;
-  store.guests[idx].checked_in = true;
-  store.guests[idx].checked_in_at = new Date().toISOString();
-  writeStore(store);
-  return store.guests[idx];
+  memoryGuests[idx].checked_in = true;
+  memoryGuests[idx].checked_in_at = new Date().toISOString();
+  return memoryGuests[idx];
 }
 
 export async function triggerGoogleSheetWebhook(
   payload: Record<string, any>
 ): Promise<boolean> {
-  const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
-  if (!webhookUrl || webhookUrl.includes('placeholder')) {
-    return false;
-  }
-
+  const webhookUrl = getWebhookUrl();
+  if (!webhookUrl) return false;
   try {
     const res = await fetch(webhookUrl, {
       method: 'POST',

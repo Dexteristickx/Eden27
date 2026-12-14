@@ -29,7 +29,7 @@ export async function GET(request: Request) {
       );
     }
 
-    const guest = searchGuestInStore(rawQuery);
+    const guest = await searchGuestInStore(rawQuery);
     if (!guest) {
       return NextResponse.json({ error: 'Guest not found.' }, { status: 404 });
     }
@@ -58,19 +58,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const updated = checkInGuestInStore(guestId);
+    const updated = await checkInGuestInStore(guestId);
     if (!updated) {
       return NextResponse.json({ error: 'Guest not found.' }, { status: 404 });
     }
-
-    // Notify Google Sheet that guest has checked in at the reception door
-    await triggerGoogleSheetWebhook({
-      action: 'checkin',
-      id: updated.id,
-      seatNumber: updated.seat_number,
-      fullName: updated.full_name,
-      checkedInAt: updated.checked_in_at,
-    });
 
     return NextResponse.json({ success: true, guest: updated });
   } catch (error: any) {

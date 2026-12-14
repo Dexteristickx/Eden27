@@ -27,10 +27,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. Allocate Reception Seat from the 300-guest pool
+    // 1. Allocate Reception Seat from the 300-guest pool (via Google Sheets or memory fallback)
     let registration;
     try {
-      registration = registerGuestInStore({
+      registration = await registerGuestInStore({
         fullName,
         phone,
         email,
@@ -86,34 +86,7 @@ export async function POST(request: Request) {
       },
     });
 
-    // 4. Fire Google Sheet Webhook (appends row to Google Sheet + triggers Gmail E-Ticket email)
-    if (!alreadyRegistered) {
-      await triggerGoogleSheetWebhook({
-        action: 'register',
-        id: guest.id,
-        seatNumber: guest.seat_number,
-        seatCount: guest.seat_count,
-        totalSeatsAllocated,
-        remainingSeats: maxSeats - totalSeatsAllocated,
-        maxSeats,
-        fullName: guest.full_name,
-        phone: guest.phone.startsWith('+') ? `'${guest.phone}` : guest.phone,
-        email: guest.email,
-        guestType: guest.guest_type.toUpperCase(),
-        eventsAttending: guest.events_attending.join(', '),
-        plusOnesCount: guest.plus_ones.length,
-        plusOnesNames: guest.plus_ones.map((p) => p.name).join(', '),
-        dietaryNote: guest.dietary_note || '',
-        vipCodeUsed: guest.vip_code_used || '',
-        registeredAt: guest.registered_at,
-        qrCodeDataUrl,
-        coupleNames: siteConfig.coupleNames,
-        weddingDate: 'February 20, 2027',
-        weddingLocation: siteConfig.weddingLocation,
-      });
-    }
-
-    // 5. Also send via Resend if a real RESEND_API_KEY is configured
+    // 4. Optional Resend email if a real RESEND_API_KEY is configured (Google Sheet webhook already sends Gmail E-Ticket)
     const resendKey = process.env.RESEND_API_KEY || '';
     if (
       !alreadyRegistered &&

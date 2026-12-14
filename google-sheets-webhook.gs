@@ -1,79 +1,196 @@
 /**
  * ============================================================================
- * EDEN27 WEDDING — LUXURY GOOGLE SHEETS DASHBOARD & AUTO-EMAIL SENDER
+ * EDEN27 WEDDING — LUXURY GOOGLE SHEETS DATABASE & AUTO-EMAIL SENDER
  * ============================================================================
+ * Supports Vercel Serverless + Cloudflare DNS (no VPS required):
+ * - doGet:  Lists all guests (for /admin) or searches a guest (for /admin/checkin)
+ * - doPost: Atomic 300-seat Reception Allocation, Door Check-In, & Gmail E-Ticket
+ *
  * HOW TO UPDATE:
  * 1. In your Google Sheet, click Extensions -> Apps Script.
- * 2. Replace the code with this updated file and click Save (Ctrl+S).
+ * 2. Replace the code with this file and click Save (Ctrl+S).
  * 3. Click "Deploy" -> "Manage deployments" -> Pencil Icon (Edit) ->
- *    Version: "New version" -> Click "Deploy".
+ *    Version: "New version" -> Who has access: "Anyone" -> Click "Deploy".
  * ============================================================================
  */
 
+var MAX_RECEPTION_SEATS = 300;
+
+function doGet(e) {
+  try {
+    var action = (e && e.parameter && e.parameter.action) || "list";
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+    if (sheet.getLastRow() < 3 || sheet.getRange("A3").getValue() !== "Seat Number") {
+      return jsonResponse({
+        success: true,
+        guests: [],
+        totalSeatsAllocated: 0,
+        maxSeats: MAX_RECEPTION_SEATS
+      });
+    }
+
+    var guests = readAllGuestsFromSheet(sheet);
+    var totalSeatsAllocated = 0;
+    for (var i = 0; i < guests.length; i++) {
+      totalSeatsAllocated += Number(guests[i].seat_count || 1);
+    }
+
+    if (action === "search") {
+      var q = String((e.parameter && e.parameter.q) || "").trim().toLowerCase();
+      var found = null;
+      for (var j = 0; j < guests.length; j++) {
+        var g = guests[j];
+        if (
+          g.id.toLowerCase() === q ||
+          g.seat_number.toLowerCase() === q ||
+          g.seat_number.toLowerCase().indexOf(q) !== -1 ||
+          g.full_name.toLowerCase().indexOf(q) !== -1 ||
+          g.phone.replace(/\s+/g, "").indexOf(q.replace(/\s+/g, "")) !== -1
+        ) {
+          found = g;
+          break;
+        }
+      }
+      return jsonResponse({ success: Boolean(found), guest: found });
+    }
+
+    return jsonResponse({
+      success: true,
+      guests: guests,
+      totalSeatsAllocated: totalSeatsAllocated,
+      maxSeats: MAX_RECEPTION_SEATS
+    });
+  } catch (err) {
+    return jsonResponse({ success: false, error: err.toString() });
+  }
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
-  lock.tryLock(10000);
+  lock.tryLock(15000);
 
   try {
     var data = JSON.parse(e.postData.contents);
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
 
-    // If action is "format_reset", clear and rebuild the luxury template cleanly
     if (data.action === "format_reset") {
       sheet.clear();
       setupLuxurySheetTemplate(sheet);
-      return ContentService.createTextOutput(
-        JSON.stringify({ success: true, action: "format_reset" })
-      ).setMimeType(ContentService.MimeType.JSON);
+      return jsonResponse({ success: true, action: "format_reset" });
     }
 
-    // 1. Ensure Luxury Banner + KPI Row + Header Row exist (Rows 1-3)
     if (sheet.getLastRow() < 3 || sheet.getRange("A3").getValue() !== "Seat Number") {
       setupLuxurySheetTemplate(sheet);
     }
 
-    // 2. Handle Door Check-In Update
+    // Handle Door Check-In Update
     if (data.action === "checkin") {
       var lastRow = sheet.getLastRow();
+      var updatedGuest = null;
       if (lastRow >= 4) {
         var rows = sheet.getRange(4, 1, lastRow - 3, 14).getValues();
         for (var i = 0; i < rows.length; i++) {
           var rowNum = i + 4;
           if (rows[i][13] === data.id || rows[i][0] === data.seatNumber) {
             var timeStr = Utilities.formatDate(new Date(), "Africa/Lagos", "MMM d, h:mm a");
-            var statusCell = sheet.getRange(rowNum, 12);
-            statusCell
+            sheet
+              .getRange(rowNum, 12)
               .setValue("✓ CHECKED IN (" + timeStr + ")")
               .setBackground("#dcfce7")
               .setFontColor("#15803d")
               .setFontWeight("bold");
+            updatedGuest = rowToGuestObject(rows[i], true);
             break;
           }
         }
       }
-      return ContentService.createTextOutput(
-        JSON.stringify({ success: true, action: "checkin" })
-      ).setMimeType(ContentService.MimeType.JSON);
+      return jsonResponse({
+        success: Boolean(updatedGuest),
+        action: "checkin",
+        guest: updatedGuest
+      });
     }
 
-    // 3. Append New Guest Registration Row (starting from Row 4)
-    var nextRow = Math.max(sheet.getLastRow() + 1, 4);
+    // Handle Registration with Atomic 300-Seat Allocation
+    var existingGuests = readAllGuestsFromSheet(sheet);
+    var normPhone = String(data.phone || "").replace(/\s+/g, "").replace(/^'/, "");
+    var normEmail = String(data.email || "").trim().toLowerCase();
 
-    // Format Phone column as plain text FIRST so "+234..." never causes #ERROR!
+    var totalAllocated = 0;
+    var maxSeatIndex = 0;
+
+    for (var k = 0; k < existingGuests.length; k++) {
+      var eg = existingGuests[k];
+      totalAllocated += Number(eg.seat_count || 1);
+
+      // Extract highest seat number index so seats never collide
+      var matches = String(eg.seat_number || "").match(/\d+/g);
+      if (matches) {
+        for (var m = 0; m < matches.length; m++) {
+          var numVal = parseInt(matches[m], 10);
+          if (numVal > maxSeatIndex) maxSeatIndex = numVal;
+        }
+      }
+
+      // Duplicate check by phone or email
+      if (
+        (normPhone && eg.phone.replace(/\s+/g, "") === normPhone) ||
+        (normEmail && eg.email.toLowerCase() === normEmail)
+      ) {
+        return jsonResponse({
+          success: true,
+          alreadyRegistered: true,
+          guest: eg,
+          totalSeatsAllocated: totalAllocated,
+          maxSeats: MAX_RECEPTION_SEATS
+        });
+      }
+    }
+
+    var partySize = Number(data.seatCount || 1);
+    var remaining = MAX_RECEPTION_SEATS - totalAllocated;
+    if (remaining <= 0) {
+      return jsonResponse({
+        success: false,
+        error: "Reception seating is now full (" + MAX_RECEPTION_SEATS + "/" + MAX_RECEPTION_SEATS + " seats allocated)."
+      });
+    }
+    if (partySize > remaining) {
+      return jsonResponse({
+        success: false,
+        error: "Only " + remaining + " reception seat(s) remaining out of " + MAX_RECEPTION_SEATS + ". Please reduce your plus-ones."
+      });
+    }
+
+    var tier = (data.guestType || "GENERAL").toUpperCase();
+    var prefix = tier === "VIP" ? "VIP" : "R";
+    var startSeat = maxSeatIndex + 1;
+    var endSeat = startSeat + partySize - 1;
+    var pad = function (n) {
+      return ("000" + n).slice(-3);
+    };
+    var seatNumber =
+      partySize === 1
+        ? prefix + "-" + pad(startSeat)
+        : prefix + "-" + pad(startSeat) + " to " + prefix + "-" + pad(endSeat);
+
+    var nextRow = Math.max(sheet.getLastRow() + 1, 4);
     sheet.getRange(nextRow, 4).setNumberFormat("@");
 
+    var registeredIso = data.registeredAt || new Date().toISOString();
     var formattedDate = Utilities.formatDate(
-      data.registeredAt ? new Date(data.registeredAt) : new Date(),
+      new Date(registeredIso),
       "Africa/Lagos",
       "MMM d, yyyy · h:mm a"
     );
 
-    var tier = (data.guestType || "GENERAL").toUpperCase();
-    var cleanPhone = String(data.phone || "");
+    var cleanPhone = String(data.phone || "").replace(/^'/, "");
+    var guestId = data.id || Utilities.getUuid();
 
     var rowValues = [
-      data.seatNumber || "",
-      Number(data.seatCount || 1),
+      seatNumber,
+      partySize,
       data.fullName || "",
       cleanPhone,
       data.email || "",
@@ -85,44 +202,95 @@ function doPost(e) {
       data.vipCodeUsed || "—",
       "PENDING",
       formattedDate,
-      data.id || ""
+      guestId
     ];
 
     sheet.getRange(nextRow, 1, 1, 14).setValues([rowValues]);
     styleGuestRow(sheet, nextRow, tier, "PENDING");
 
-    // 4. Automatically Email the Guest Their Allocated Reception Seat Number & QR Code
+    // Email the guest their allocated Reception Seat Number
     if (data.email && data.email.indexOf("@") !== -1) {
+      data.seatNumber = seatNumber;
       sendGuestSeatEmail(data);
     }
 
-    return ContentService.createTextOutput(
-      JSON.stringify({ success: true, seatNumber: data.seatNumber, row: nextRow })
-    ).setMimeType(ContentService.MimeType.JSON);
+    var createdGuest = {
+      id: guestId,
+      full_name: data.fullName || "",
+      phone: cleanPhone,
+      email: data.email || "",
+      guest_type: tier === "VIP" ? "vip" : "general",
+      seat_number: seatNumber,
+      seat_count: partySize,
+      events_attending: data.eventsAttending ? String(data.eventsAttending).split(", ") : [],
+      plus_ones: [],
+      dietary_note: data.dietaryNote || "",
+      vip_code_used: data.vipCodeUsed || null,
+      checked_in: false,
+      registered_at: registeredIso
+    };
 
+    return jsonResponse({
+      success: true,
+      alreadyRegistered: false,
+      guest: createdGuest,
+      seatNumber: seatNumber,
+      totalSeatsAllocated: totalAllocated + partySize,
+      maxSeats: MAX_RECEPTION_SEATS,
+      row: nextRow
+    });
   } catch (err) {
-    return ContentService.createTextOutput(
-      JSON.stringify({ success: false, error: err.toString() })
-    ).setMimeType(ContentService.MimeType.JSON);
+    return jsonResponse({ success: false, error: err.toString() });
   } finally {
     lock.releaseLock();
   }
 }
 
-/**
- * Builds the 3-Row Luxury Header:
- * Row 1: Deep Espresso & Champagne Gold Title Banner
- * Row 2: Live Auto-Calculating KPI Bar (Seats Allocated / 300, Remaining, VIPs, Checked-In)
- * Row 3: Styled Column Headers
- */
+function readAllGuestsFromSheet(sheet) {
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 4) return [];
+  var rows = sheet.getRange(4, 1, lastRow - 3, 14).getValues();
+  var list = [];
+  for (var i = rows.length - 1; i >= 0; i--) {
+    if (!rows[i][0] && !rows[i][2]) continue;
+    list.push(rowToGuestObject(rows[i], false));
+  }
+  return list;
+}
+
+function rowToGuestObject(row, forceCheckedIn) {
+  var statusStr = String(row[11] || "");
+  var isCheckedIn = forceCheckedIn || statusStr.indexOf("CHECKED IN") !== -1;
+  return {
+    id: String(row[13] || row[0]),
+    seat_number: String(row[0] || ""),
+    seat_count: Number(row[1] || 1),
+    full_name: String(row[2] || ""),
+    phone: String(row[3] || ""),
+    email: String(row[4] || ""),
+    guest_type: String(row[5] || "GENERAL").toLowerCase() === "vip" ? "vip" : "general",
+    events_attending: row[6] ? String(row[6]).split(", ") : [],
+    plus_ones: [],
+    dietary_note: String(row[9] || ""),
+    vip_code_used: row[10] && row[10] !== "—" ? String(row[10]) : null,
+    checked_in: isCheckedIn,
+    registered_at: String(row[12] || new Date().toISOString())
+  };
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
+    ContentService.MimeType.JSON
+  );
+}
+
 function setupLuxurySheetTemplate(sheet) {
   sheet.clear();
 
-  // --- ROW 1: Luxury Title Banner ---
   sheet.getRange("A1:N1").merge();
   sheet
     .getRange("A1")
-    .setValue("✦  EDEN27 WEDDING RECEPTION GUEST LIST  ·  OLUWADUNSIN & OLOLADE (IBADAN, NIGERIA)  ✦")
+    .setValue("✦  EDEN27 WEDDING RECEPTION GUEST LIST  ·  OLOLADE & OLUWADUNSIN (IBADAN, NIGERIA)  ✦")
     .setBackground("#2c241b")
     .setFontColor("#f9f6f0")
     .setFontFamily("Georgia")
@@ -132,7 +300,6 @@ function setupLuxurySheetTemplate(sheet) {
     .setVerticalAlignment("middle");
   sheet.setRowHeight(1, 46);
 
-  // --- ROW 2: Live KPI Summary Strip ---
   sheet.getRange("A2:C2").merge();
   sheet.getRange("A2").setFormula('="🪑 RECEPTION SEATS ALLOCATED: " & SUM(B4:B) & " / 300"');
 
@@ -157,7 +324,6 @@ function setupLuxurySheetTemplate(sheet) {
     .setBorder(true, true, true, true, true, true, "#d8c7b8", SpreadsheetApp.BorderStyle.SOLID);
   sheet.setRowHeight(2, 34);
 
-  // --- ROW 3: Table Column Headers ---
   var headers = [
     "Seat Number",
     "Seats Reserved",
@@ -188,22 +354,16 @@ function setupLuxurySheetTemplate(sheet) {
     .setBorder(true, true, true, true, true, true, "#a87056", SpreadsheetApp.BorderStyle.SOLID);
   sheet.setRowHeight(3, 36);
 
-  // Freeze top 3 rows
   sheet.setFrozenRows(3);
 
-  // Set clean, spacious column widths
   var widths = [135, 115, 210, 155, 220, 115, 250, 95, 190, 240, 105, 165, 165, 220];
   for (var c = 0; c < widths.length; c++) {
     sheet.setColumnWidth(c + 1, widths[c]);
   }
 
-  // Ensure Column D (Phone) is always Plain Text so "+234..." never shows #ERROR!
   sheet.getRange("D4:D1000").setNumberFormat("@");
 }
 
-/**
- * Styles each guest row with alternating warm ivory striping and colored status badges
- */
 function styleGuestRow(sheet, rowNum, tier, status) {
   var isEven = rowNum % 2 === 0;
   var baseBg = isEven ? "#ffffff" : "#fcf9f5";
@@ -220,17 +380,15 @@ function styleGuestRow(sheet, rowNum, tier, status) {
 
   sheet.setRowHeight(rowNum, 34);
 
-  // Center align specific columns
-  sheet.getRange(rowNum, 1).setHorizontalAlignment("center"); // Seat Number
-  sheet.getRange(rowNum, 2).setHorizontalAlignment("center"); // Seats Reserved
-  sheet.getRange(rowNum, 4).setHorizontalAlignment("center"); // Phone
-  sheet.getRange(rowNum, 6).setHorizontalAlignment("center"); // Tier
-  sheet.getRange(rowNum, 8).setHorizontalAlignment("center"); // Plus-Ones Count
-  sheet.getRange(rowNum, 11).setHorizontalAlignment("center"); // VIP Code
-  sheet.getRange(rowNum, 12).setHorizontalAlignment("center"); // Check-In Status
-  sheet.getRange(rowNum, 13).setHorizontalAlignment("center"); // Registered At
+  sheet.getRange(rowNum, 1).setHorizontalAlignment("center");
+  sheet.getRange(rowNum, 2).setHorizontalAlignment("center");
+  sheet.getRange(rowNum, 4).setHorizontalAlignment("center");
+  sheet.getRange(rowNum, 6).setHorizontalAlignment("center");
+  sheet.getRange(rowNum, 8).setHorizontalAlignment("center");
+  sheet.getRange(rowNum, 11).setHorizontalAlignment("center");
+  sheet.getRange(rowNum, 12).setHorizontalAlignment("center");
+  sheet.getRange(rowNum, 13).setHorizontalAlignment("center");
 
-  // Highlight Seat Number Pill (Col A)
   sheet
     .getRange(rowNum, 1)
     .setBackground("#f9f1ea")
@@ -239,38 +397,22 @@ function styleGuestRow(sheet, rowNum, tier, status) {
     .setFontSize(11)
     .setFontWeight("bold");
 
-  // Full Name bold (Col C)
   sheet.getRange(rowNum, 3).setFontWeight("bold");
 
-  // Guest Tier Badge (Col F)
   var tierCell = sheet.getRange(rowNum, 6);
   if (tier === "VIP") {
-    tierCell
-      .setBackground("#fef3c7")
-      .setFontColor("#92400e")
-      .setFontWeight("bold");
+    tierCell.setBackground("#fef3c7").setFontColor("#92400e").setFontWeight("bold");
   } else {
-    tierCell
-      .setBackground("#f1f5f9")
-      .setFontColor("#475569")
-      .setFontWeight("bold");
+    tierCell.setBackground("#f1f5f9").setFontColor("#475569").setFontWeight("bold");
   }
 
-  // Check-In Status Badge (Col L)
   var statusCell = sheet.getRange(rowNum, 12);
   if (String(status).indexOf("CHECKED IN") !== -1) {
-    statusCell
-      .setBackground("#dcfce7")
-      .setFontColor("#15803d")
-      .setFontWeight("bold");
+    statusCell.setBackground("#dcfce7").setFontColor("#15803d").setFontWeight("bold");
   } else {
-    statusCell
-      .setBackground("#fffbeb")
-      .setFontColor("#b45309")
-      .setFontWeight("bold");
+    statusCell.setBackground("#fffbeb").setFontColor("#b45309").setFontWeight("bold");
   }
 
-  // Mute Guest ID column (Col N)
   sheet.getRange(rowNum, 14).setFontColor("#9ca3af").setFontSize(8);
 }
 
@@ -327,6 +469,6 @@ function sendGuestSeatEmail(data) {
     subject: subject,
     htmlBody: htmlBody,
     inlineImages: inlineImages,
-    name: "Oluwadunsin & Ololade (EDEN27)",
+    name: "Ololade & Oluwadunsin (#Eden'27)",
   });
 }

@@ -12,7 +12,7 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { guests, totalSeatsAllocated, maxSeats } = listGuestsFromStore();
+    const { guests, totalSeatsAllocated, maxSeats } = await listGuestsFromStore();
 
     return NextResponse.json({
       guests,

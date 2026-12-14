@@ -62,6 +62,9 @@ A modern, luxury, mobile-responsive wedding invitation and event website for Olu
   - Updated Color Code to `White & Green` on `/dress-code` and `/schedule`, and added official RSVP contacts (`Dolapo`, `Jeffery`, `Samuel`)
   - Built interactive 22-item `Wedding Home Registry` on `/registry` from `Ticked_Wedding_Registry_Items_and_Prices.docx`
   - Rebuilt `/story` with dual-perspective story reader (`Ololade's Perspective` & `Oluwadunsin's Perspective`) and authentic milestones from both `.docx` files
+- [x] Phase 7 Vercel + Cloudflare DNS + Google Sheets Serverless Migration:
+  - Removed local `fs` dependency from `src/lib/guest-store.ts` so `/api/register`, `/api/admin/guests`, and `/api/admin/checkin` run 100% serverless on Vercel
+  - Upgraded `google-sheets-webhook.gs` with `doGet` (`list` & `search`) and atomic `doPost` 300-seat allocation (`LockService`) so Google Sheets is the single cloud database + Gmail E-Ticket engine
 
 ## Key Files & Recent Modifications
 - `src/app/api/admin/guests/route.ts`: Protected server-side endpoint for Admin guest listing
