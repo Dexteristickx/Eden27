@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { Users } from "lucide-react";
 
 const bestMan = {
   name: "Ademola Folarin",
@@ -54,7 +54,7 @@ export default function WeddingParty() {
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs uppercase tracking-[0.25em] font-sans mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> #Eden&apos;27 Bridal &amp; Groom Train
+            <Users className="w-3.5 h-3.5" /> #Eden&apos;27 Bridal &amp; Groom Train
           </div>
           <h1 className="text-4xl md:text-5xl font-serif text-foreground mb-4">
             Wedding Party

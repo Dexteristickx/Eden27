@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Palette, PhoneCall, Sparkles, Shirt } from "lucide-react";
+import { Palette, PhoneCall, CalendarDays, Shirt } from "lucide-react";
 import { siteConfig } from "@/config/site-config";
 
 export default function DressCode() {
@@ -68,7 +68,7 @@ export default function DressCode() {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-background/70 p-6 rounded-2xl border border-foreground/10 space-y-3">
                 <h3 className="text-xl font-serif font-semibold flex items-center gap-2 text-foreground">
-                  <Sparkles className="w-5 h-5 text-primary" />
+                  <CalendarDays className="w-5 h-5 text-primary" />
                   Traditional Wedding (9:00 AM)
                 </h3>
                 <p className="text-foreground/80 text-sm leading-relaxed">

@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site-config";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, X, Sparkles, Heart, BookOpen } from "lucide-react";
+import { Play, X, Heart, BookOpen } from "lucide-react";
 
 const timelineEvents = [
   {
@@ -134,7 +134,7 @@ export default function OurStory() {
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs uppercase tracking-[0.25em] font-sans mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> A Story Written by God
+            <Heart className="w-3.5 h-3.5" /> A Story Written by God
           </div>
           <h1 className="text-4xl md:text-6xl font-serif text-foreground mb-4">
             {siteConfig.coupleNames}

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site-config";
-import { CalendarDays, MapPin, Play, X, Sparkles, ArrowRight } from "lucide-react";
+import { CalendarDays, MapPin, Play, X, Heart, ArrowRight } from "lucide-react";
 import CountdownTimer from "@/components/CountdownTimer";
 
 const HERO_IMAGES = [
@@ -184,7 +184,7 @@ export default function Home() {
               {/* Left Copy & Two Couple Portraits */}
               <div className="lg:col-span-7 space-y-6 text-left">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs uppercase tracking-[0.25em] font-sans">
-                  <Sparkles className="w-3.5 h-3.5" /> She Said Yes
+                  <Heart className="w-3.5 h-3.5" /> She Said Yes
                 </div>
                 <h2 className="text-3xl md:text-5xl font-serif text-foreground leading-tight">
                   Relive the Moment Everything Changed
@@ -286,7 +286,7 @@ export default function Home() {
           {/* Decorative divider */}
           <div className="flex items-center justify-center gap-4 py-2">
             <span className="h-px w-16 bg-foreground/15" />
-            <span className="text-primary text-lg">✦</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             <span className="h-px w-16 bg-foreground/15" />
           </div>
 

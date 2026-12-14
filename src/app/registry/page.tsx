@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Gift, CheckCircle2, Utensils, Sofa, Sparkles, Zap, ArrowDown } from "lucide-react";
+import { Gift, CheckCircle2, Utensils, Sofa, Home, Zap, ArrowDown } from "lucide-react";
 import BankTransferCard from "@/components/BankTransferCard";
 
 type RegistryCategory =
@@ -66,7 +66,7 @@ function getCategoryIcon(category: RegistryItem["category"]) {
     case "Living Room":
       return <Sofa className="w-4 h-4 text-primary" />;
     case "Cleaning & Laundry":
-      return <Sparkles className="w-4 h-4 text-primary" />;
+      return <Home className="w-4 h-4 text-primary" />;
     case "Electronics & Appliances":
       return <Zap className="w-4 h-4 text-primary" />;
   }

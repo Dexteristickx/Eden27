@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { X, ChevronLeft, ChevronRight, ZoomIn, Play, Sparkles } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ZoomIn, Play, Camera } from "lucide-react";
 
 interface GalleryPhoto {
   src: string;
@@ -150,7 +150,7 @@ export default function Gallery() {
           className="text-center mb-12"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs uppercase tracking-[0.25em] font-sans mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Curated Proposal Collection
+            <Camera className="w-3.5 h-3.5" /> Curated Proposal Collection
           </div>
           <h1 className="text-4xl md:text-6xl font-serif text-foreground mb-4">
             The Proposal Moments
