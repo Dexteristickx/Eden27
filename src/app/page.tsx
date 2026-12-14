@@ -12,32 +12,27 @@ const HERO_IMAGES = [
   {
     src: "/images/proposal/marry-me-wide-1.webp",
     alt: "Ololade & Oluwadunsin — The Proposal",
-    position: "object-center",
-  },
-  {
-    src: "/images/proposal/couple-portrait-1.webp",
-    alt: "Ololade & Oluwadunsin Portrait",
-    position: "object-top",
+    position: "object-[center_35%]",
   },
   {
     src: "/images/proposal/walking-in-bw.webp",
     alt: "Ololade & Oluwadunsin Hand in Hand",
-    position: "object-center",
-  },
-  {
-    src: "/images/proposal/she-said-yes-ring.webp",
-    alt: "She Said Yes — The Engagement Ring",
-    position: "object-top",
+    position: "object-[center_30%]",
   },
   {
     src: "/images/proposal/marry-me-wide-2.webp",
     alt: "Ololade & Oluwadunsin Smiling Together",
-    position: "object-center",
+    position: "object-[center_35%]",
   },
   {
-    src: "/images/proposal/couple-portrait-2.webp",
-    alt: "Ololade & Oluwadunsin Close Portrait",
-    position: "object-top",
+    src: "/images/proposal/roses-gift-bw.webp",
+    alt: "Ololade & Oluwadunsin With Roses",
+    position: "object-[center_30%]",
+  },
+  {
+    src: "/images/proposal/smelling-roses.webp",
+    alt: "Ololade — Taking in the Moment",
+    position: "object-[center_25%]",
   },
 ];
 
@@ -56,7 +51,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="relative w-full h-[95vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
-        {/* Full screen background image carousel — layered for zero-blank crossfade */}
+        {/* Full screen background image carousel — previous slide stays at opacity 1 underneath */}
         <div className="absolute inset-0 -z-10 bg-[#2c241b]">
           {HERO_IMAGES.map((img, idx) => {
             const isActive = idx === currentImageIndex;
@@ -68,12 +63,10 @@ export default function Home() {
                 key={img.src}
                 initial={false}
                 animate={{
-                  opacity: isActive ? 1 : 0,
-                  scale: isActive ? 1.05 : 1,
+                  opacity: isActive || isPrevious ? 1 : 0,
                 }}
                 transition={{
-                  opacity: { duration: 1.4, ease: "easeInOut" },
-                  scale: { duration: 8, ease: "easeOut" },
+                  opacity: { duration: isActive ? 1.2 : 0, ease: "easeInOut" },
                 }}
                 style={{
                   zIndex: isActive ? 2 : isPrevious ? 1 : 0,
@@ -85,15 +78,13 @@ export default function Home() {
                   alt={img.alt}
                   fill
                   sizes="100vw"
-                  className={`object-cover ${img.position} opacity-85 mix-blend-multiply`}
+                  className={`object-cover ${img.position}`}
                   priority={idx < 2}
                 />
               </motion.div>
             );
           })}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-black/40 to-black/40 z-10" />
-          {/* Subtle warm overlay to enhance champagne/terracotta feel */}
-          <div className="absolute inset-0 bg-[#f9f6f0]/5 mix-blend-overlay z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-black/45 to-black/35 z-10" />
         </div>
 
         <motion.div
