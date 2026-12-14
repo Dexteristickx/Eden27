@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const userPausedRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -15,19 +16,53 @@ export default function MusicPlayer() {
   }, []);
 
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.volume = 0.35;
-    }
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = 0.35;
+
+    const tryAutoPlay = async () => {
+      if (userPausedRef.current) return;
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        // Browser blocked unmuted autoplay until first user interaction
+      }
+    };
+
+    tryAutoPlay();
+
+    const handleFirstInteraction = async () => {
+      if (userPausedRef.current || !audio.paused) return;
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        // Ignore if still blocked
+      }
+    };
+
+    window.addEventListener("pointerdown", handleFirstInteraction, { once: true });
+    window.addEventListener("keydown", handleFirstInteraction, { once: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", handleFirstInteraction);
+      window.removeEventListener("keydown", handleFirstInteraction);
+    };
   }, []);
 
   const togglePlay = async () => {
-    if (!audioRef.current) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+
     if (isPlaying) {
-      audioRef.current.pause();
+      userPausedRef.current = true;
+      audio.pause();
       setIsPlaying(false);
     } else {
+      userPausedRef.current = false;
       try {
-        await audioRef.current.play();
+        await audio.play();
         setIsPlaying(true);
       } catch (err) {
         console.error("Audio playback failed:", err);
@@ -37,7 +72,7 @@ export default function MusicPlayer() {
 
   return (
     <>
-      <audio ref={audioRef} src="/audio/wedding-theme.mp3" loop preload="none" />
+      <audio ref={audioRef} src="/audio/wedding-theme.mp3" loop preload="auto" />
 
       <AnimatePresence>
         {isVisible && (
@@ -48,7 +83,7 @@ export default function MusicPlayer() {
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ duration: 0.3 }}
             onClick={togglePlay}
-            aria-label={isPlaying ? "Mute wedding music" : "Play wedding music"}
+            aria-label={isPlaying ? "Pause wedding music" : "Play wedding music"}
             className="fixed bottom-6 left-6 z-50 flex items-center gap-2.5 bg-white/90 backdrop-blur-md text-foreground px-4 py-2.5 rounded-full shadow-lg border border-primary/25 hover:border-primary transition-all cursor-pointer group"
           >
             <span
