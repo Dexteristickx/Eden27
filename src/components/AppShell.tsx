@@ -6,14 +6,13 @@ import { SplashScreen } from "@/components/SplashScreen";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const [showSplash, setShowSplash] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Only show splash once per session
     const hasSeen = sessionStorage.getItem("eden27_splash_seen");
-    if (!hasSeen) {
-      setShowSplash(true);
+    if (hasSeen) {
+      setShowSplash(false);
     }
     setMounted(true);
   }, []);
@@ -25,15 +24,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {mounted && showSplash && (
-        <SplashScreen 
-          onComplete={handleSplashComplete} 
+      {showSplash && (
+        <SplashScreen
+          onComplete={handleSplashComplete}
           onSkip={handleSplashComplete}
         />
       )}
       <div
         style={{
-          opacity: mounted && showSplash ? 0 : 1,
+          opacity: mounted && !showSplash ? 1 : 0,
           transition: "opacity 0.5s ease-in-out",
         }}
       >
