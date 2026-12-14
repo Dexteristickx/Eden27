@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Navbar } from "@/components/Navbar";
 import { SplashScreen } from "@/components/SplashScreen";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import MusicPlayer from "@/components/MusicPlayer";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [showSplash, setShowSplash] = useState(true);
@@ -38,6 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         <Navbar />
         <main className="flex-grow pt-16">{children}</main>
+        <MusicPlayer />
         <WhatsAppFloat
           coordinatorPhone="2349064499767"
           groupInviteLink="https://chat.whatsapp.com/XXXXX"
