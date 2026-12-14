@@ -8,6 +8,7 @@ export default function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const userPausedRef = useRef(false);
+  const pausedForVideoRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -42,12 +43,37 @@ export default function MusicPlayer() {
       }
     };
 
+    const handleVideoModal = async (e: Event) => {
+      const customEvent = e as CustomEvent<{ open: boolean }>;
+      const isOpen = Boolean(customEvent.detail?.open);
+
+      if (isOpen) {
+        if (!audio.paused) {
+          pausedForVideoRef.current = true;
+          audio.pause();
+          setIsPlaying(false);
+        }
+      } else {
+        if (pausedForVideoRef.current && !userPausedRef.current) {
+          pausedForVideoRef.current = false;
+          try {
+            await audio.play();
+            setIsPlaying(true);
+          } catch {
+            // Ignore if blocked
+          }
+        }
+      }
+    };
+
     window.addEventListener("pointerdown", handleFirstInteraction, { once: true });
     window.addEventListener("keydown", handleFirstInteraction, { once: true });
+    window.addEventListener("eden27:video-modal", handleVideoModal);
 
     return () => {
       window.removeEventListener("pointerdown", handleFirstInteraction);
       window.removeEventListener("keydown", handleFirstInteraction);
+      window.removeEventListener("eden27:video-modal", handleVideoModal);
     };
   }, []);
 

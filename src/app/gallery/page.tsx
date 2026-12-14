@@ -109,6 +109,12 @@ export default function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("eden27:video-modal", { detail: { open: isVideoOpen } })
+    );
+  }, [isVideoOpen]);
+
   const filteredPhotos =
     activeCategory === "All"
       ? photos

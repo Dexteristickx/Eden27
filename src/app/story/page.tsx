@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/config/site-config";
 import Image from "next/image";
@@ -120,6 +120,12 @@ const herPerspective = [
 export default function OurStory() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [activePerspective, setActivePerspective] = useState<"her" | "his">("her");
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("eden27:video-modal", { detail: { open: isVideoOpen } })
+    );
+  }, [isVideoOpen]);
 
   const activeSections = activePerspective === "his" ? hisPerspective : herPerspective;
 

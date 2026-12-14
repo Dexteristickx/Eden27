@@ -47,6 +47,12 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("eden27:video-modal", { detail: { open: isVideoOpen } })
+    );
+  }, [isVideoOpen]);
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
