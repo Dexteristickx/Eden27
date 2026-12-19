@@ -80,6 +80,50 @@ function doPost(e) {
       return jsonResponse({ success: true, action: "format_reset" });
     }
 
+    // Handle Registry Gift Payment Receipt Confirmation (saved in separate "Gift Receipts" tab)
+    if (data.action === "receipt") {
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      var receiptSheet = ss.getSheetByName("Gift Receipts");
+      if (!receiptSheet) {
+        receiptSheet = ss.insertSheet("Gift Receipts");
+        setupReceiptSheetTemplate(receiptSheet);
+      }
+
+      var rcptRow = Math.max(receiptSheet.getLastRow() + 1, 3);
+      receiptSheet.getRange(rcptRow, 3).setNumberFormat("@"); // Phone as plain text
+
+      var rcptDate = Utilities.formatDate(
+        data.submittedAt ? new Date(data.submittedAt) : new Date(),
+        "Africa/Lagos",
+        "MMM d, yyyy · h:mm a"
+      );
+
+      receiptSheet.getRange(rcptRow, 1, 1, 8).setValues([[
+        rcptDate,
+        data.fullName || "",
+        String(data.phone || "").replace(/^'/, ""),
+        data.email || "—",
+        data.itemGifted || "Cash Gift",
+        data.amountPaid || "",
+        data.fileName || "Sent via WhatsApp",
+        data.note || "—"
+      ]]);
+
+      var rcptBg = rcptRow % 2 === 0 ? "#ffffff" : "#fcf9f5";
+      receiptSheet
+        .getRange(rcptRow, 1, 1, 8)
+        .setBackground(rcptBg)
+        .setFontColor("#2c241b")
+        .setFontFamily("Arial")
+        .setFontSize(10)
+        .setVerticalAlignment("middle")
+        .setWrap(true)
+        .setBorder(true, true, true, true, true, true, "#ebe3d5", SpreadsheetApp.BorderStyle.SOLID);
+      receiptSheet.setRowHeight(rcptRow, 32);
+
+      return jsonResponse({ success: true, action: "receipt", row: rcptRow });
+    }
+
     if (sheet.getLastRow() < 3 || sheet.getRange("A3").getValue() !== "Seat Number") {
       setupLuxurySheetTemplate(sheet);
     }
@@ -282,6 +326,53 @@ function jsonResponse(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
     ContentService.MimeType.JSON
   );
+}
+
+function setupReceiptSheetTemplate(sheet) {
+  sheet.clear();
+
+  sheet.getRange("A1:H1").merge();
+  sheet
+    .getRange("A1")
+    .setValue("EDEN27 GIFT & PAYMENT RECEIPTS  ·  OLOLADE & OLUWADUNSIN (ACCESS BANK: 0099629282)")
+    .setBackground("#2c241b")
+    .setFontColor("#f9f6f0")
+    .setFontFamily("Georgia")
+    .setFontSize(13)
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle");
+  sheet.setRowHeight(1, 44);
+
+  var headers = [
+    "Submitted At",
+    "Full Name",
+    "Phone / WhatsApp",
+    "Email Address",
+    "Item Gifted",
+    "Amount Paid (₦)",
+    "Receipt File",
+    "Note / Blessing"
+  ];
+  sheet.getRange(2, 1, 1, 8).setValues([headers]);
+  sheet
+    .getRange(2, 1, 1, 8)
+    .setBackground("#c48b71")
+    .setFontColor("#ffffff")
+    .setFontFamily("Arial")
+    .setFontSize(10)
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle")
+    .setBorder(true, true, true, true, true, true, "#a87056", SpreadsheetApp.BorderStyle.SOLID);
+  sheet.setRowHeight(2, 34);
+  sheet.setFrozenRows(2);
+
+  var widths = [165, 200, 155, 210, 210, 140, 180, 260];
+  for (var c = 0; c < widths.length; c++) {
+    sheet.setColumnWidth(c + 1, widths[c]);
+  }
+  sheet.getRange("C3:C1000").setNumberFormat("@");
 }
 
 function setupLuxurySheetTemplate(sheet) {
