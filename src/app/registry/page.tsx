@@ -32,6 +32,7 @@ interface RegistryItem {
   price: string;
   category: Exclude<RegistryCategory, "All">;
   image?: string;
+  fit?: "cover" | "contain";
 }
 
 const registryItems: RegistryItem[] = [
@@ -151,6 +152,7 @@ const registryItems: RegistryItem[] = [
     price: "₦250,000",
     category: "Living Room",
     image: "/images/registry/television.webp",
+    fit: "contain",
   },
 
   // Cleaning & Laundry (3)
@@ -160,6 +162,7 @@ const registryItems: RegistryItem[] = [
     price: "₦30,000",
     category: "Cleaning & Laundry",
     image: "/images/registry/iron.webp",
+    fit: "contain",
   },
   {
     name: "Ironing board",
@@ -167,6 +170,7 @@ const registryItems: RegistryItem[] = [
     price: "₦25,000",
     category: "Cleaning & Laundry",
     image: "/images/registry/ironing-board.webp",
+    fit: "contain",
   },
   {
     name: "Washing machine",
@@ -174,6 +178,7 @@ const registryItems: RegistryItem[] = [
     price: "₦200,000",
     category: "Cleaning & Laundry",
     image: "/images/registry/washing-machine.webp",
+    fit: "contain",
   },
 
   // Electronics & Appliances (4)
@@ -183,6 +188,7 @@ const registryItems: RegistryItem[] = [
     price: "₦150,000",
     category: "Electronics & Appliances",
     image: "/images/registry/refrigerator.webp",
+    fit: "contain",
   },
   {
     name: "Standing fan (DC & AC)",
@@ -190,6 +196,7 @@ const registryItems: RegistryItem[] = [
     price: "₦70,000",
     category: "Electronics & Appliances",
     image: "/images/registry/standing-fan.webp",
+    fit: "contain",
   },
   {
     name: "Solar and inverter",
@@ -197,6 +204,7 @@ const registryItems: RegistryItem[] = [
     price: "₦1,500,000",
     category: "Electronics & Appliances",
     image: "/images/registry/solar-inverter.webp",
+    fit: "contain",
   },
   {
     name: "Blender",
@@ -204,6 +212,7 @@ const registryItems: RegistryItem[] = [
     price: "₦55,000",
     category: "Electronics & Appliances",
     image: "/images/registry/blender.webp",
+    fit: "contain",
   },
 ];
 
@@ -339,12 +348,18 @@ export default function Registry() {
             >
               <div>
                 {item.image ? (
-                  <div className="relative w-full h-48 overflow-hidden bg-[#f4ebe1]">
+                  <div
+                    className={`relative w-full h-48 overflow-hidden flex items-center justify-center ${
+                      item.fit === "contain" ? "bg-white p-3" : "bg-[#f4ebe1]"
+                    }`}
+                  >
                     <img
                       src={item.image}
                       alt={item.name}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className={`w-full h-full object-center transition-transform duration-700 group-hover:scale-105 ${
+                        item.fit === "contain" ? "object-contain" : "object-cover"
+                      }`}
                     />
                     <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-sans font-semibold text-foreground bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">
                       {getCategoryIcon(item.category)}
