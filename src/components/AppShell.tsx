@@ -41,7 +41,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="flex-grow pt-16">{children}</main>
         <MusicPlayer />
         <WhatsAppFloat
-          coordinatorPhone="2349064499767"
           groupInviteLink="https://chat.whatsapp.com/XXXXX"
           coupleNames="Ololade & Oluwadunsin"
         />

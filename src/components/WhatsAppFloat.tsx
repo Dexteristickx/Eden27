@@ -3,17 +3,24 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Users } from 'lucide-react';
+import { siteConfig } from '@/config/site-config';
+
+interface RsvpContact {
+  name: string;
+  phone: string;
+  wa: string;
+}
 
 interface WhatsAppFloatProps {
-  coordinatorPhone: string;   // e.g. "2348012345678"
-  groupInviteLink: string;    // e.g. "https://chat.whatsapp.com/XXXXX"
+  contacts?: RsvpContact[];
+  groupInviteLink?: string;
   coupleNames?: string;
 }
 
 export default function WhatsAppFloat({
-  coordinatorPhone,
-  groupInviteLink,
-  coupleNames = 'Oluwadunsin & Ololade',
+  contacts = siteConfig.rsvpContacts,
+  groupInviteLink = 'https://chat.whatsapp.com/XXXXX',
+  coupleNames = siteConfig.coupleNames,
 }: WhatsAppFloatProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -25,7 +32,7 @@ export default function WhatsAppFloat({
   }, []);
 
   const prefillMessage = encodeURIComponent(
-    `Hello! I'm a guest for ${coupleNames}'s wedding (EDEN27). I have a question:`
+    `Hello! I'm a guest for ${coupleNames}'s wedding (#Eden'27). I have a question:`
   );
 
   return (
@@ -40,31 +47,42 @@ export default function WhatsAppFloat({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 20, scale: 0.9 }}
                 transition={{ duration: 0.2 }}
-                className="flex flex-col gap-2 mb-1"
+                className="flex flex-col gap-2 mb-1 items-end"
               >
-                {/* Chat with Coordinator */}
-                <a
-                  href={`https://wa.me/${coordinatorPhone}?text=${prefillMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 bg-white text-[#2c241b] 
-                             px-4 py-3 rounded-xl shadow-lg hover:shadow-xl 
-                             transition-shadow whitespace-nowrap text-sm"
-                >
-                  <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span className="font-medium">Chat with Coordinator</span>
-                </a>
+                <span className="text-[11px] uppercase tracking-widest font-sans font-semibold text-foreground/60 bg-white/90 px-3 py-1 rounded-full shadow-sm">
+                  RSVP WhatsApp Contacts
+                </span>
+
+                {contacts.map((contact) => (
+                  <a
+                    key={contact.wa}
+                    href={`https://wa.me/${contact.wa}?text=${prefillMessage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 bg-white text-[#2c241b]
+                               px-4 py-2.5 rounded-xl shadow-lg hover:shadow-xl
+                               hover:bg-[#f9f6f0] transition-all whitespace-nowrap text-sm
+                               border border-primary/15 min-w-[210px]"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+                    <div className="text-left leading-tight">
+                      <p className="font-semibold text-[#2c241b]">{contact.name}</p>
+                      <p className="text-[11px] text-[#2c241b]/60">{contact.phone}</p>
+                    </div>
+                  </a>
+                ))}
 
                 {/* Join WhatsApp Group */}
                 <a
                   href={groupInviteLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 bg-white text-[#2c241b] 
-                             px-4 py-3 rounded-xl shadow-lg hover:shadow-xl 
-                             transition-shadow whitespace-nowrap text-sm"
+                  className="flex items-center gap-3 bg-[#25D366] text-white
+                             px-4 py-2.5 rounded-xl shadow-lg hover:shadow-xl
+                             hover:bg-[#20bd5a] transition-all whitespace-nowrap text-sm
+                             min-w-[210px]"
                 >
-                  <Users className="w-4 h-4 text-[#25D366]" />
+                  <Users className="w-4 h-4 shrink-0" />
                   <span className="font-medium">Join Wedding Group</span>
                 </a>
               </motion.div>
@@ -77,8 +95,8 @@ export default function WhatsAppFloat({
             animate={{ scale: 1 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
             onClick={() => setIsOpen(!isOpen)}
-            className="relative flex items-center justify-center w-14 h-14 
-                       bg-[#25D366] text-white rounded-full shadow-lg 
+            className="relative flex items-center justify-center w-14 h-14
+                       bg-[#25D366] text-white rounded-full shadow-lg
                        hover:shadow-xl hover:scale-105 transition-all cursor-pointer"
             aria-label={isOpen ? 'Close WhatsApp menu' : 'Open WhatsApp menu'}
           >
