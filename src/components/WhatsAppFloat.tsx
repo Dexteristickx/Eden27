@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Users } from 'lucide-react';
+import { MessageCircle, X } from 'lucide-react';
 import { siteConfig } from '@/config/site-config';
 
 interface RsvpContact {
@@ -13,13 +13,11 @@ interface RsvpContact {
 
 interface WhatsAppFloatProps {
   contacts?: RsvpContact[];
-  groupInviteLink?: string;
   coupleNames?: string;
 }
 
 export default function WhatsAppFloat({
   contacts = siteConfig.rsvpContacts,
-  groupInviteLink = 'https://chat.whatsapp.com/XXXXX',
   coupleNames = siteConfig.coupleNames,
 }: WhatsAppFloatProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -71,20 +69,6 @@ export default function WhatsAppFloat({
                     </div>
                   </a>
                 ))}
-
-                {/* Join WhatsApp Group */}
-                <a
-                  href={groupInviteLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 bg-[#25D366] text-white
-                             px-4 py-2.5 rounded-xl shadow-lg hover:shadow-xl
-                             hover:bg-[#20bd5a] transition-all whitespace-nowrap text-sm
-                             min-w-[210px]"
-                >
-                  <Users className="w-4 h-4 shrink-0" />
-                  <span className="font-medium">Join Wedding Group</span>
-                </a>
               </motion.div>
             )}
           </AnimatePresence>

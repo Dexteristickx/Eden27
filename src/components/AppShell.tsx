@@ -40,10 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Navbar />
         <main className="flex-grow pt-16">{children}</main>
         <MusicPlayer />
-        <WhatsAppFloat
-          groupInviteLink="https://chat.whatsapp.com/XXXXX"
-          coupleNames="Ololade & Oluwadunsin"
-        />
+        <WhatsAppFloat coupleNames="Ololade & Oluwadunsin" />
       </div>
     </>
   );
