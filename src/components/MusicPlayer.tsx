@@ -130,7 +130,7 @@ export default function MusicPlayer() {
                 {isPlaying ? "Now Playing" : "Play Music"}
               </p>
               <p className="text-[10px] text-foreground/60 leading-tight">
-                Iyawo Mi
+                Make You Feel My Love
               </p>
             </div>
             {isPlaying && (

@@ -4,11 +4,18 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Users } from "lucide-react";
 
-const bestMan = {
-  name: "Ademola Folarin",
-  role: "Best Man",
-  image: "/images/party/ademola-folarin.webp",
-};
+const bestMen = [
+  {
+    name: "Ademola Folarin",
+    role: "Best Man",
+    image: "/images/party/ademola-folarin.webp",
+  },
+  {
+    name: "Julius Adekunle",
+    role: "Best Man",
+    image: "/images/party/julius.webp",
+  },
+];
 
 const groomsmen = [
   {
@@ -17,17 +24,12 @@ const groomsmen = [
     image: "/images/party/femi-david.webp",
   },
   {
-    name: "Julius",
-    role: "Groomsman",
-    image: "/images/party/julius.webp",
-  },
-  {
     name: "Elisha Gold Adekunle",
     role: "Groomsman",
     image: "/images/party/elisha-adekunle.webp",
   },
   {
-    name: "Groomsman",
+    name: "Charles Chukwudi",
     role: "Groomsman",
     image: "/images/party/groomsman-4.webp",
   },
@@ -64,31 +66,42 @@ export default function WeddingParty() {
           </p>
         </motion.div>
 
-        {/* Best Man Spotlight */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-sm mx-auto mb-16 text-center"
-        >
-          <div className="relative w-full aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border-4 border-primary/40 mb-5 group">
-            <Image
-              src={bestMan.image}
-              alt={bestMan.name}
-              fill
-              sizes="(max-width: 640px) 100vw, 384px"
-              className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              priority
-            />
-          </div>
-          <span className="inline-block px-3.5 py-1 rounded-full bg-primary/15 text-primary text-xs font-sans font-semibold uppercase tracking-[0.2em] mb-2">
-            {bestMan.role}
-          </span>
-          <h2 className="text-2xl md:text-3xl font-serif text-foreground">
-            {bestMan.name}
+        {/* Best Men Spotlight */}
+        <div className="mb-8 text-center">
+          <h2 className="text-2xl md:text-3xl font-serif text-primary">
+            The Best Men
           </h2>
-        </motion.div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl mx-auto mb-20">
+          {bestMen.map((member, index) => (
+            <motion.div
+              key={member.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="text-center group"
+            >
+              <div className="relative w-full aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border-4 border-primary/40 mb-5">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 384px"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  priority
+                />
+              </div>
+              <span className="inline-block px-3.5 py-1 rounded-full bg-primary/15 text-primary text-xs font-sans font-semibold uppercase tracking-[0.2em] mb-2">
+                {member.role}
+              </span>
+              <h3 className="text-2xl md:text-3xl font-serif text-foreground">
+                {member.name}
+              </h3>
+            </motion.div>
+          ))}
+        </div>
 
         {/* Groomsmen Grid */}
         <div className="mb-10 text-center">
