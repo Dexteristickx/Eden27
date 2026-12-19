@@ -101,6 +101,7 @@ const registryItems: RegistryItem[] = [
     price: "₦25,000",
     category: "Kitchen & Dining",
     image: "/images/registry/toaster.webp",
+    fit: "contain",
   },
   {
     name: "Electric cooker / hot plate",
@@ -129,6 +130,7 @@ const registryItems: RegistryItem[] = [
     price: "₦15,000",
     category: "Kitchen & Dining",
     image: "/images/registry/flask-thermos.webp",
+    fit: "contain",
   },
 
   // Living Room (3)
