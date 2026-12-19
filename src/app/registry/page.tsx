@@ -31,7 +31,7 @@ interface RegistryItem {
   qty: number;
   price: string;
   category: Exclude<RegistryCategory, "All">;
-  image: string;
+  image?: string;
 }
 
 const registryItems: RegistryItem[] = [
@@ -41,8 +41,7 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦1,500,000",
     category: "Honeymoon",
-    image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
+    image: "/images/registry/honeymoon-trip.webp",
   },
 
   // Kitchen & Dining (12)
@@ -51,96 +50,77 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦60,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80",
+    image: "/images/registry/dinner-set.webp",
   },
   {
     name: "Cutlery set (Golden and silver)",
     qty: 1,
     price: "₦20,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?auto=format&fit=crop&w=600&q=80",
+    image: "/images/registry/cutlery-set.webp",
   },
   {
     name: "Cooking pots",
     qty: 1,
     price: "₦50,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1584990347449-a6f6c2e2b6b0?auto=format&fit=crop&w=600&q=80",
+    image: "/images/registry/cooking-pots.webp",
   },
   {
     name: "Frying pans",
     qty: 1,
     price: "₦18,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    name: "Ceramic cookware",
-    qty: 1,
-    price: "₦60,000",
-    category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80",
+    image: "/images/registry/frying-pans.webp",
   },
   {
     name: "Air fryer",
     qty: 1,
     price: "₦90,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80",
+    image: "/images/registry/air-fryer.webp",
+  },
+  {
+    name: "Ceramic cookware",
+    qty: 1,
+    price: "₦60,000",
+    category: "Kitchen & Dining",
   },
   {
     name: "Microwave with oven",
     qty: 1,
     price: "₦100,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Toaster / sandwich maker",
     qty: 1,
     price: "₦25,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Electric cooker / hot plate",
     qty: 1,
     price: "₦35,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Dish rack",
     qty: 1,
     price: "₦20,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Drinking glasses",
     qty: 1,
     price: "₦12,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Flask / thermos",
     qty: 1,
     price: "₦15,000",
     category: "Kitchen & Dining",
-    image:
-      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
   },
 
   // Living Room (3)
@@ -149,24 +129,18 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦45,000",
     category: "Living Room",
-    image:
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Center Rug",
     qty: 1,
     price: "₦60,000",
     category: "Living Room",
-    image:
-      "https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Television",
     qty: 1,
     price: "₦250,000",
     category: "Living Room",
-    image:
-      "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80",
   },
 
   // Cleaning & Laundry (3)
@@ -175,24 +149,18 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦30,000",
     category: "Cleaning & Laundry",
-    image:
-      "https://images.unsplash.com/photo-1489274495757-95c7c837b101?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Ironing board",
     qty: 1,
     price: "₦25,000",
     category: "Cleaning & Laundry",
-    image:
-      "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Washing machine",
     qty: 1,
     price: "₦200,000",
     category: "Cleaning & Laundry",
-    image:
-      "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80",
   },
 
   // Electronics & Appliances (4)
@@ -201,32 +169,24 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦150,000",
     category: "Electronics & Appliances",
-    image:
-      "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Standing fan (DC & AC)",
     qty: 1,
     price: "₦70,000",
     category: "Electronics & Appliances",
-    image:
-      "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Solar and inverter",
     qty: 1,
     price: "₦1,500,000",
     category: "Electronics & Appliances",
-    image:
-      "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80",
   },
   {
     name: "Blender",
     qty: 1,
     price: "₦55,000",
     category: "Electronics & Appliances",
-    image:
-      "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=600&q=80",
   },
 ];
 
@@ -239,18 +199,19 @@ const categories: RegistryCategory[] = [
   "Electronics & Appliances",
 ];
 
-function getCategoryIcon(category: RegistryItem["category"]) {
+function getCategoryIcon(category: RegistryItem["category"], large = false) {
+  const cls = large ? "w-10 h-10 text-primary/70" : "w-3.5 h-3.5 text-primary";
   switch (category) {
     case "Honeymoon":
-      return <Plane className="w-3.5 h-3.5 text-primary" />;
+      return <Plane className={cls} />;
     case "Kitchen & Dining":
-      return <Utensils className="w-3.5 h-3.5 text-primary" />;
+      return <Utensils className={cls} />;
     case "Living Room":
-      return <Sofa className="w-3.5 h-3.5 text-primary" />;
+      return <Sofa className={cls} />;
     case "Cleaning & Laundry":
-      return <Home className="w-3.5 h-3.5 text-primary" />;
+      return <Home className={cls} />;
     case "Electronics & Appliances":
-      return <Zap className="w-3.5 h-3.5 text-primary" />;
+      return <Zap className={cls} />;
   }
 }
 
@@ -347,7 +308,7 @@ export default function Registry() {
           ))}
         </div>
 
-        {/* Registry Items Grid with Photos */}
+        {/* Registry Items Grid */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -360,18 +321,29 @@ export default function Registry() {
               className="glass-card rounded-2xl overflow-hidden border border-foreground/10 hover:border-primary/40 transition-all flex flex-col justify-between shadow-sm group"
             >
               <div>
-                <div className="relative w-full h-48 overflow-hidden bg-[#ebe3d5]">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-sans font-semibold text-foreground bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">
-                    {getCategoryIcon(item.category)}
-                    {item.category}
-                  </span>
-                </div>
+                {item.image ? (
+                  <div className="relative w-full h-48 overflow-hidden bg-[#f4ebe1]">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-sans font-semibold text-foreground bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full shadow-sm">
+                      {getCategoryIcon(item.category)}
+                      {item.category}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="relative w-full h-36 bg-gradient-to-br from-[#f4ebe1] to-[#ebe0d3] flex flex-col items-center justify-center border-b border-foreground/5">
+                    <div className="w-16 h-16 rounded-full bg-white/80 flex items-center justify-center shadow-sm mb-1">
+                      {getCategoryIcon(item.category, true)}
+                    </div>
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-sans font-semibold text-foreground/60">
+                      {item.category}
+                    </span>
+                  </div>
+                )}
 
                 <div className="p-5 pb-2">
                   <div className="flex items-start justify-between gap-2">
