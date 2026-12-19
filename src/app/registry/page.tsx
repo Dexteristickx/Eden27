@@ -85,42 +85,49 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦60,000",
     category: "Kitchen & Dining",
+    image: "/images/registry/ceramic-cookware.webp",
   },
   {
     name: "Microwave with oven",
     qty: 1,
     price: "₦100,000",
     category: "Kitchen & Dining",
+    image: "/images/registry/microwave-with-oven.webp",
   },
   {
     name: "Toaster / sandwich maker",
     qty: 1,
     price: "₦25,000",
     category: "Kitchen & Dining",
+    image: "/images/registry/toaster.webp",
   },
   {
     name: "Electric cooker / hot plate",
     qty: 1,
     price: "₦35,000",
     category: "Kitchen & Dining",
+    image: "/images/registry/electric-cooker.webp",
   },
   {
     name: "Dish rack",
     qty: 1,
     price: "₦20,000",
     category: "Kitchen & Dining",
+    image: "/images/registry/dish-rack.webp",
   },
   {
     name: "Drinking glasses",
     qty: 1,
     price: "₦12,000",
     category: "Kitchen & Dining",
+    image: "/images/registry/drinking-glasses.webp",
   },
   {
     name: "Flask / thermos",
     qty: 1,
     price: "₦15,000",
     category: "Kitchen & Dining",
+    image: "/images/registry/flask-thermos.webp",
   },
 
   // Living Room (3)
@@ -129,18 +136,21 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦45,000",
     category: "Living Room",
+    image: "/images/registry/curtains.webp",
   },
   {
     name: "Center Rug",
     qty: 1,
     price: "₦60,000",
     category: "Living Room",
+    image: "/images/registry/center-rug.webp",
   },
   {
     name: "Television",
     qty: 1,
     price: "₦250,000",
     category: "Living Room",
+    image: "/images/registry/television.webp",
   },
 
   // Cleaning & Laundry (3)
@@ -149,18 +159,21 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦30,000",
     category: "Cleaning & Laundry",
+    image: "/images/registry/iron.webp",
   },
   {
     name: "Ironing board",
     qty: 1,
     price: "₦25,000",
     category: "Cleaning & Laundry",
+    image: "/images/registry/ironing-board.webp",
   },
   {
     name: "Washing machine",
     qty: 1,
     price: "₦200,000",
     category: "Cleaning & Laundry",
+    image: "/images/registry/washing-machine.webp",
   },
 
   // Electronics & Appliances (4)
@@ -169,24 +182,28 @@ const registryItems: RegistryItem[] = [
     qty: 1,
     price: "₦150,000",
     category: "Electronics & Appliances",
+    image: "/images/registry/refrigerator.webp",
   },
   {
     name: "Standing fan (DC & AC)",
     qty: 1,
     price: "₦70,000",
     category: "Electronics & Appliances",
+    image: "/images/registry/standing-fan.webp",
   },
   {
     name: "Solar and inverter",
     qty: 1,
     price: "₦1,500,000",
     category: "Electronics & Appliances",
+    image: "/images/registry/solar-inverter.webp",
   },
   {
     name: "Blender",
     qty: 1,
     price: "₦55,000",
     category: "Electronics & Appliances",
+    image: "/images/registry/blender.webp",
   },
 ];
 
