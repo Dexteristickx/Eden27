@@ -25,7 +25,7 @@ export function Navbar() {
   ];
 
   return (
-    <nav className="fixed w-full z-50 bg-background border-b border-primary/10 shadow-sm transition-all duration-300">
+    <nav className="fixed w-full z-[60] bg-background border-b border-primary/10 shadow-sm transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -83,25 +83,25 @@ export function Navbar() {
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "100vh" }}
+            animate={{ opacity: 1, height: "calc(100dvh - 4rem)" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
             className="md:hidden bg-background absolute top-16 left-0 w-full overflow-y-auto border-t border-primary/10"
           >
-            <div className="px-4 pt-6 pb-24 space-y-4 flex flex-col items-center">
+            <div className="px-4 pt-5 pb-12 space-y-2 flex flex-col items-center">
               {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={closeMenu}
-                  className={`block px-3 py-2 text-xl font-serif text-center transition-colors ${
+                  className={`block px-3 py-1.5 text-xl font-serif text-center transition-colors ${
                     pathname === link.href ? "text-primary" : "text-foreground"
                   } ${link.isSpecial ? "font-bold text-primary" : ""}`}
                 >
                   {link.name}
                 </Link>
               ))}
-              <div className="pt-6 w-full max-w-[200px]">
+              <div className="pt-4 w-full max-w-[220px]">
                 <Link 
                   href="/register" 
                   onClick={closeMenu}

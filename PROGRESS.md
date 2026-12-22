@@ -71,6 +71,7 @@ A modern, luxury, mobile-responsive wedding invitation and event website for Olu
   - Switched ambient music to `Anendlessocean — Make You Feel My Love` with auto-play and auto-pause/resume on proposal video modal
   - Removed WhatsApp group/community links and wired floating WhatsApp button to all three RSVP coordinators
   - Renamed `Registry` → `Gift The Couple` and `RSVP` → `Book a Seat` in header menu and landing page; reordered `Solar and inverter` 1st and `Honeymoon Trip` 2nd
+  - Fixed mobile menu z-index (`z-[60]`) and spacing (`100dvh - 4rem`) so floating Music & WhatsApp buttons no longer block `Book a Seat`
 
 ## Key Files & Recent Modifications
 - `src/app/api/admin/guests/route.ts`: Protected server-side endpoint for Admin guest listing
