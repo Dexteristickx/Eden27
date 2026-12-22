@@ -65,6 +65,12 @@ A modern, luxury, mobile-responsive wedding invitation and event website for Olu
 - [x] Phase 7 Vercel + Cloudflare DNS + Google Sheets Serverless Migration:
   - Removed local `fs` dependency from `src/lib/guest-store.ts` so `/api/register`, `/api/admin/guests`, and `/api/admin/checkin` run 100% serverless on Vercel
   - Upgraded `google-sheets-webhook.gs` with `doGet` (`list` & `search`) and atomic `doPost` 300-seat allocation (`LockService`) so Google Sheets is the single cloud database + Gmail E-Ticket engine
+- [x] Phase 8 Final Polish & Copy Updates:
+  - Added two Best Men (`Ademola Folarin` & `Julius Adekunle`) and updated `Charles Chukwudi` on `/party`
+  - Added all 23 exact product images (including `Solar and inverter` #1 and `Honeymoon Trip` #2), Access Bank details (`0099629282`), and receipt form + `Gift Receipts` tab handler on `/registry`
+  - Switched ambient music to `Anendlessocean — Make You Feel My Love` with auto-play and auto-pause/resume on proposal video modal
+  - Removed WhatsApp group/community links and wired floating WhatsApp button to all three RSVP coordinators
+  - Renamed `Registry` → `Gift The Couple` and `RSVP` → `Book a Seat` in header menu and landing page; reordered `Solar and inverter` 1st and `Honeymoon Trip` 2nd
 
 ## Key Files & Recent Modifications
 - `src/app/api/admin/guests/route.ts`: Protected server-side endpoint for Admin guest listing

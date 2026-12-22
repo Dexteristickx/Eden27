@@ -36,7 +36,15 @@ interface RegistryItem {
 }
 
 const registryItems: RegistryItem[] = [
-  // Honeymoon
+  // Featured Top Items
+  {
+    name: "Solar and inverter",
+    qty: 1,
+    price: "₦1,500,000",
+    category: "Electronics & Appliances",
+    image: "/images/registry/solar-inverter.webp",
+    fit: "contain",
+  },
   {
     name: "Honeymoon Trip",
     qty: 1,
@@ -201,14 +209,6 @@ const registryItems: RegistryItem[] = [
     fit: "contain",
   },
   {
-    name: "Solar and inverter",
-    qty: 1,
-    price: "₦1,500,000",
-    category: "Electronics & Appliances",
-    image: "/images/registry/solar-inverter.webp",
-    fit: "contain",
-  },
-  {
     name: "Blender",
     qty: 1,
     price: "₦55,000",
@@ -311,7 +311,7 @@ export default function Registry() {
         >
           <Gift className="w-16 h-16 text-primary mx-auto mb-6" />
           <h1 className="text-4xl md:text-5xl font-serif text-foreground mb-4">
-            Wedding Home Registry
+            Gift The Couple
           </h1>
           <p className="text-lg text-foreground/80 max-w-2xl mx-auto">
             Your love, presence, and prayers are the greatest gifts we could ever ask for. If you would like to bless our new home or honeymoon, browse our curated wishlist below.

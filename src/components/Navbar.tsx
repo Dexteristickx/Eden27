@@ -18,7 +18,7 @@ export function Navbar() {
     { name: "Wedding Party", href: "/party" },
     { name: "Travel", href: "/travel" },
     { name: "Dress Code", href: "/dress-code" },
-    { name: "Registry", href: "/registry" },
+    { name: "Gift The Couple", href: "/registry" },
     { name: "Gallery", href: "/gallery" },
     { name: "VIP", href: "/vip", isSpecial: true },
     { name: "FAQ", href: "/faq" },
@@ -60,7 +60,7 @@ export function Navbar() {
                 href="/register" 
                 className="bg-primary text-white px-5 py-2 rounded-md hover:bg-primary/90 transition-colors tracking-wide"
               >
-                RSVP
+                Book a Seat
               </Link>
             </div>
             
@@ -107,7 +107,7 @@ export function Navbar() {
                   onClick={closeMenu}
                   className="block w-full text-center bg-primary text-white px-5 py-3 rounded-md hover:bg-primary/90 transition-colors tracking-wide text-lg"
                 >
-                  RSVP NOW
+                  Book a Seat
                 </Link>
               </div>
             </div>

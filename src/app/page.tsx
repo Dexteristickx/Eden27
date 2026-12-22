@@ -140,7 +140,7 @@ export default function Home() {
                 whileTap={{ scale: 0.95 }}
                 className="bg-primary text-white px-10 py-4 rounded-full text-lg font-medium shadow-xl relative overflow-hidden group tracking-wide uppercase cursor-pointer"
               >
-                <span className="relative z-10">RSVP Now</span>
+                <span className="relative z-10">Book a Seat</span>
                 <div className="absolute inset-0 h-full w-full bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out" />
               </motion.button>
             </Link>
@@ -170,7 +170,7 @@ export default function Home() {
             We are overjoyed to invite you to celebrate the beginning of our new
             chapter together. Surrounded by the people who mean the most to us,
             we will exchange our vows and dance the night away. Please use this
-            website to RSVP, find event details, and read more about our special
+            website to book a seat, find event details, and read more about our special
             day.
           </motion.p>
         </div>
