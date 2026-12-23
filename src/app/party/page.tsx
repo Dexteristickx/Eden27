@@ -54,6 +54,7 @@ const chiefBridesmaids: { name: string; role: string; image?: string }[] = [
   {
     name: "Precious Oladipupo",
     role: "Chief Bridesmaid",
+    image: "/images/party/precious-oladipupo.webp",
   },
 ];
 
