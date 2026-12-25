@@ -65,9 +65,9 @@ const maidsOfHonour = [
     image: "/images/party/kehinde-popoola.webp",
   },
   {
-    name: "To Be Unveiled",
+    name: "Solution Asepe",
     role: "Maid of Honour",
-    image: "/images/party/maid-of-honour-2.webp",
+    image: "/images/party/solution-asepe.webp",
   },
   {
     name: "Deborah Fuoma",
