@@ -79,6 +79,21 @@ const maidsOfHonour = [
     role: "Maid of Honour",
     image: "/images/party/oluwapelumi-owolabi.webp",
   },
+  {
+    name: "Mario Miller",
+    role: "Maid of Honour",
+    image: "/images/party/mario-miller.webp",
+  },
+  {
+    name: "Eniola",
+    role: "Maid of Honour",
+    image: "/images/party/eniola.webp",
+  },
+  {
+    name: "To Be Unveiled",
+    role: "Maid of Honour",
+    image: "/images/party/maid-of-honour-7.webp",
+  },
 ];
 
 export default function WeddingParty() {
