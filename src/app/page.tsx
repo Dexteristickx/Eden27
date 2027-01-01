@@ -209,22 +209,23 @@ export default function Home() {
               </motion.div>
             );
           })}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-black/45 to-black/35 z-10" />
+          {/* Subtle dark vignette for crisp text readability — no milky white washout */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/30 z-10" />
         </div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="z-10 mt-16"
+          className="z-10 mt-6"
         >
-          <p className="text-xs md:text-sm tracking-[0.28em] uppercase text-[#f9f6f0]/90 mb-3 font-sans">
+          <p className="text-xs md:text-sm tracking-[0.28em] uppercase text-[#f9f6f0]/95 mb-3 font-sans drop-shadow">
             {siteConfig.parentsInviting}
           </p>
-          <p className="text-sm md:text-base tracking-[0.3em] uppercase text-[#f9f6f0]/80 mb-6 font-sans">
+          <p className="text-sm md:text-base tracking-[0.3em] uppercase text-[#f9f6f0]/90 mb-5 font-sans drop-shadow">
             Invite You to the Wedding Ceremony of Their Beloved Children
           </p>
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-serif text-[#f9f6f0] mb-8 leading-tight tracking-tight drop-shadow-xl">
+          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-serif text-[#f9f6f0] mb-6 leading-tight tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
             {siteConfig.coupleNames}
           </h1>
 
@@ -232,7 +233,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-col md:flex-row items-center justify-center gap-6 mb-16 text-lg md:text-xl font-serif italic text-[#f9f6f0]"
+            className="flex flex-col md:flex-row items-center justify-center gap-5 mb-10 text-lg md:text-xl font-serif italic text-[#f9f6f0]"
           >
             <div className="flex items-center gap-3 drop-shadow-md">
               <CalendarDays className="w-5 h-5 text-primary" />
@@ -265,6 +266,23 @@ export default function Home() {
             </Link>
           </motion.div>
         </motion.div>
+
+        {/* Subtle slide indicator dots */}
+        <div className="absolute bottom-6 z-20 flex items-center gap-2.5">
+          {HERO_SLIDES.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => setCurrentImageIndex(idx)}
+              aria-label={`View slide ${idx + 1}`}
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === currentImageIndex
+                  ? "w-7 bg-primary"
+                  : "w-2 bg-white/50 hover:bg-white/80"
+              }`}
+            />
+          ))}
+        </div>
       </section>
 
       {/* Intro Section */}
