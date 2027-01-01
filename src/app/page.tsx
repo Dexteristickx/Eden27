@@ -156,7 +156,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative w-full h-[95vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+      <section className="relative w-full h-[92vh] min-h-[620px] flex flex-col items-center justify-end pb-14 md:pb-16 text-center px-4 overflow-hidden">
         {/* Full screen background image carousel — 3-panel triptych on desktop, full portrait on mobile */}
         <div className="absolute inset-0 -z-10 bg-[#2c241b]">
           {HERO_SLIDES.map((slide, idx) => {
@@ -209,39 +209,50 @@ export default function Home() {
               </motion.div>
             );
           })}
-          {/* Subtle dark vignette for crisp text readability — no milky white washout */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/30 z-10" />
+          {/* Bottom-only editorial gradient: keeps upper 60% of portraits completely clear */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 via-45% to-transparent z-10" />
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="z-10 mt-6"
+          transition={{ duration: 1.0, ease: "easeOut" }}
+          className="z-10 max-w-4xl mx-auto flex flex-col items-center"
         >
-          <p className="text-xs md:text-sm tracking-[0.28em] uppercase text-[#f9f6f0]/95 mb-3 font-sans drop-shadow">
-            {siteConfig.parentsInviting}
+          {/* Refined Parent Eyebrow with flanking hairline rules */}
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <span className="hidden sm:block h-px w-10 bg-primary/70" />
+            <p className="text-[10px] sm:text-xs tracking-[0.26em] uppercase text-[#f4dfd0] font-sans font-medium drop-shadow">
+              Mr &amp; Mrs Opatoki <span className="text-primary mx-1.5">·</span> Apst &amp; Rev&rsquo;d (Mrs) Olufolaju
+            </p>
+            <span className="hidden sm:block h-px w-10 bg-primary/70" />
+          </div>
+
+          <p className="text-sm sm:text-base font-serif italic text-[#f9f6f0]/85 mb-3 drop-shadow">
+            Invite you to the wedding ceremony of their beloved children
           </p>
-          <p className="text-sm md:text-base tracking-[0.3em] uppercase text-[#f9f6f0]/90 mb-5 font-sans drop-shadow">
-            Invite You to the Wedding Ceremony of Their Beloved Children
-          </p>
-          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-serif text-[#f9f6f0] mb-6 leading-tight tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
-            {siteConfig.coupleNames}
+
+          {/* Compact Editorial Couple Title — sits below faces */}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif font-light text-[#f9f6f0] mb-5 leading-none tracking-wide drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
+            Ololade{" "}
+            <span className="italic font-normal text-primary px-1">&amp;</span>{" "}
+            Oluwadunsin
           </h1>
 
+          {/* Frosted Glass Date & Venue Pill */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-col md:flex-row items-center justify-center gap-5 mb-10 text-lg md:text-xl font-serif italic text-[#f9f6f0]"
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5 px-5 py-2.5 mb-6 rounded-2xl sm:rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-sm sm:text-base font-serif italic text-[#f9f6f0] shadow-lg"
           >
-            <div className="flex items-center gap-3 drop-shadow-md">
-              <CalendarDays className="w-5 h-5 text-primary" />
+            <div className="flex items-center gap-2">
+              <CalendarDays className="w-4 h-4 text-primary shrink-0" />
               <span>{siteConfig.weddingDate}</span>
             </div>
-            <div className="hidden md:block w-1.5 h-1.5 rounded-full bg-primary" />
-            <div className="flex items-center gap-3 drop-shadow-md">
-              <MapPin className="w-5 h-5 text-primary" />
+            <div className="hidden sm:block w-1 h-1 rounded-full bg-primary" />
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-primary shrink-0" />
               <span>{siteConfig.weddingLocation}</span>
             </div>
           </motion.div>
@@ -249,16 +260,16 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.2 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
           >
             <Link href="/register">
               <motion.button
                 whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0 0 25px rgba(196, 139, 113, 0.4)",
+                  scale: 1.04,
+                  boxShadow: "0 0 25px rgba(196, 139, 113, 0.5)",
                 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-primary text-white px-10 py-4 rounded-full text-lg font-medium shadow-xl relative overflow-hidden group tracking-wide uppercase cursor-pointer"
+                whileTap={{ scale: 0.96 }}
+                className="bg-primary text-white px-9 py-3.5 rounded-full text-sm sm:text-base font-sans font-medium shadow-xl relative overflow-hidden group tracking-[0.18em] uppercase cursor-pointer border border-white/20"
               >
                 <span className="relative z-10">Book a Seat</span>
                 <div className="absolute inset-0 h-full w-full bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out" />
@@ -268,7 +279,7 @@ export default function Home() {
         </motion.div>
 
         {/* Subtle slide indicator dots */}
-        <div className="absolute bottom-6 z-20 flex items-center gap-2.5">
+        <div className="absolute bottom-4 z-20 flex items-center gap-2.5">
           {HERO_SLIDES.map((slide, idx) => (
             <button
               key={slide.id}
