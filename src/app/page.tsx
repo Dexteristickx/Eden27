@@ -8,31 +8,131 @@ import { siteConfig } from "@/config/site-config";
 import { CalendarDays, MapPin, Play, X, Heart, ArrowRight } from "lucide-react";
 import CountdownTimer from "@/components/CountdownTimer";
 
-const HERO_IMAGES = [
+const HERO_SLIDES = [
   {
-    src: "/images/proposal/marry-me-wide-1.webp",
-    alt: "Ololade & Oluwadunsin — The Proposal",
-    position: "object-[center_35%]",
+    id: "forest-romance",
+    mobile: {
+      src: "/images/prewedding/forest-forehead-embrace.webp",
+      alt: "Ololade & Oluwadunsin — Forest Embrace",
+      position: "object-[center_20%]",
+    },
+    panels: [
+      {
+        src: "/images/prewedding/forest-teal-walk.webp",
+        alt: "Ololade & Oluwadunsin Walking Hand in Hand",
+        position: "object-[center_20%]",
+      },
+      {
+        src: "/images/prewedding/forest-forehead-embrace.webp",
+        alt: "Ololade & Oluwadunsin — Forest Embrace",
+        position: "object-[center_20%]",
+      },
+      {
+        src: "/images/prewedding/forest-leaf-walk.webp",
+        alt: "Ololade & Oluwadunsin Through the Forest",
+        position: "object-[center_25%]",
+      },
+    ],
   },
   {
-    src: "/images/proposal/walking-in-bw.webp",
-    alt: "Ololade & Oluwadunsin Hand in Hand",
-    position: "object-[center_30%]",
+    id: "joy-laughter",
+    mobile: {
+      src: "/images/prewedding/forest-piggyback-joy.webp",
+      alt: "Ololade & Oluwadunsin — Pure Joy",
+      position: "object-[center_20%]",
+    },
+    panels: [
+      {
+        src: "/images/prewedding/forest-teal-smile.webp",
+        alt: "Ololade Radiant Smile",
+        position: "object-[center_20%]",
+      },
+      {
+        src: "/images/prewedding/forest-piggyback-joy.webp",
+        alt: "Ololade & Oluwadunsin — Pure Joy",
+        position: "object-[center_20%]",
+      },
+      {
+        src: "/images/prewedding/forest-grass-seated.webp",
+        alt: "Ololade & Oluwadunsin Seated in the Park",
+        position: "object-[center_30%]",
+      },
+    ],
   },
   {
-    src: "/images/proposal/marry-me-wide-2.webp",
-    alt: "Ololade & Oluwadunsin Smiling Together",
-    position: "object-[center_35%]",
+    id: "royal-studio",
+    mobile: {
+      src: "/images/prewedding/studio-golden-ring.webp",
+      alt: "Ololade & Oluwadunsin — Engagement Ring Portrait",
+      position: "object-[center_20%]",
+    },
+    panels: [
+      {
+        src: "/images/prewedding/studio-royal-couple.webp",
+        alt: "Ololade & Oluwadunsin Formal Studio Portrait",
+        position: "object-[center_18%]",
+      },
+      {
+        src: "/images/prewedding/studio-golden-ring.webp",
+        alt: "Ololade & Oluwadunsin Showing the Ring",
+        position: "object-[center_20%]",
+      },
+      {
+        src: "/images/prewedding/studio-over-shoulder-ring.webp",
+        alt: "Ololade Smiling Over His Shoulder",
+        position: "object-[center_20%]",
+      },
+    ],
   },
   {
-    src: "/images/proposal/roses-gift-bw.webp",
-    alt: "Ololade & Oluwadunsin With Roses",
-    position: "object-[center_30%]",
+    id: "ankara-culture",
+    mobile: {
+      src: "/images/prewedding/ankara-couple-pampas.webp",
+      alt: "Ololade & Oluwadunsin — Ankara Editorial",
+      position: "object-[center_20%]",
+    },
+    panels: [
+      {
+        src: "/images/prewedding/ankara-couple-pampas.webp",
+        alt: "Ololade & Oluwadunsin — Ankara Editorial",
+        position: "object-[center_20%]",
+      },
+      {
+        src: "/images/prewedding/ankara-fond-gaze.webp",
+        alt: "Ololade & Oluwadunsin Sharing a Loving Gaze",
+        position: "object-[center_25%]",
+      },
+      {
+        src: "/images/prewedding/ankara-standing-classic.webp",
+        alt: "Ololade & Oluwadunsin Classic Ankara Portrait",
+        position: "object-[center_18%]",
+      },
+    ],
   },
   {
-    src: "/images/proposal/smelling-roses.webp",
-    alt: "Ololade — Taking in the Moment",
-    position: "object-[center_25%]",
+    id: "timeless-glow",
+    mobile: {
+      src: "/images/prewedding/fineart-amber-silhouette.webp",
+      alt: "Ololade & Oluwadunsin — Amber Silhouette",
+      position: "object-center",
+    },
+    panels: [
+      {
+        src: "/images/prewedding/fineart-amber-silhouette.webp",
+        alt: "Ololade & Oluwadunsin — Amber Silhouette",
+        position: "object-center",
+      },
+      {
+        src: "/images/prewedding/fineart-bw-handkiss.webp",
+        alt: "Oluwadunsin Kissing Ololade's Hand",
+        position: "object-center",
+      },
+      {
+        src: "/images/prewedding/studio-crimson-mood.webp",
+        alt: "Ololade & Oluwadunsin — Moody Studio Portrait",
+        position: "object-[center_20%]",
+      },
+    ],
   },
 ];
 
@@ -42,7 +142,7 @@ export default function Home() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+      setCurrentImageIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 8000);
     return () => clearInterval(interval);
   }, []);
@@ -57,16 +157,16 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="relative w-full h-[95vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
-        {/* Full screen background image carousel — previous slide stays at opacity 1 underneath */}
+        {/* Full screen background image carousel — 3-panel triptych on desktop, full portrait on mobile */}
         <div className="absolute inset-0 -z-10 bg-[#2c241b]">
-          {HERO_IMAGES.map((img, idx) => {
+          {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === currentImageIndex;
             const isPrevious =
-              idx === (currentImageIndex - 1 + HERO_IMAGES.length) % HERO_IMAGES.length;
+              idx === (currentImageIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
 
             return (
               <motion.div
-                key={img.src}
+                key={slide.id}
                 initial={false}
                 animate={{
                   opacity: isActive || isPrevious ? 1 : 0,
@@ -79,14 +179,33 @@ export default function Home() {
                 }}
                 className="absolute inset-0 pointer-events-none"
               >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="100vw"
-                  className={`object-cover ${img.position}`}
-                  priority={idx < 2}
-                />
+                {/* Mobile: single crisp full-bleed vertical portrait */}
+                <div className="relative w-full h-full md:hidden">
+                  <Image
+                    src={slide.mobile.src}
+                    alt={slide.mobile.alt}
+                    fill
+                    sizes="100vw"
+                    className={`object-cover ${slide.mobile.position}`}
+                    priority={idx < 2}
+                  />
+                </div>
+
+                {/* Desktop: 3-panel editorial triptych so 2:3 portraits stay uncropped */}
+                <div className="hidden md:grid md:grid-cols-3 w-full h-full gap-1 bg-[#1e1812]">
+                  {slide.panels.map((panel) => (
+                    <div key={panel.src} className="relative w-full h-full overflow-hidden">
+                      <Image
+                        src={panel.src}
+                        alt={panel.alt}
+                        fill
+                        sizes="34vw"
+                        className={`object-cover ${panel.position}`}
+                        priority={idx < 2}
+                      />
+                    </div>
+                  ))}
+                </div>
               </motion.div>
             );
           })}

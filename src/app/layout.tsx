@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     siteName: "EDEN27 Wedding",
     images: [
       {
-        url: "/images/proposal/couple-portrait-1.webp",
-        width: 667,
-        height: 1000,
+        url: "/images/prewedding/studio-royal-couple.webp",
+        width: 933,
+        height: 1400,
         alt: `${siteConfig.coupleNames} — #Eden'27`,
       },
     ],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.coupleNames} · #Eden'27 Wedding`,
     description: `Celebrate with ${siteConfig.coupleNames} on February 20, 2027 at Seliat Hall, Ibadan.`,
-    images: ["/images/proposal/couple-portrait-1.webp"],
+    images: ["/images/prewedding/studio-royal-couple.webp"],
   },
 };
 

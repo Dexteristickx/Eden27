@@ -73,6 +73,12 @@ A modern, luxury, mobile-responsive wedding invitation and event website for Olu
   - Renamed `Registry` → `Gift The Couple` and `RSVP` → `Book a Seat` in header menu and landing page; reordered `Solar and inverter` 1st and `Honeymoon Trip` 2nd
   - Fixed mobile menu z-index (`z-[60]`) and spacing (`100dvh - 4rem`) so floating Music & WhatsApp buttons no longer block `Book a Seat`
   - Added Ololade's Bridal Train on `/party`: two Chief Bridesmaids (`Oluwadamilola Esther Olufolaju` & `Precious Oladipupo`) and seven Maids of Honour (`Kehinde Popoola`, `Solution Asepe`, `Deborah Fuoma`, `Oluwapelumi Owolabi`, `Mario Miller`, `Eniola`, `To Be Unveiled`)
+- [x] Phase 9 Pre-Wedding Shoot Integration (`thelovestory`):
+  - Curated & optimized 26 distinct pre-wedding portraits to WebP (`public/images/prewedding/`, 2.38 MB total)
+  - Upgraded homepage hero carousel (`src/app/page.tsx`) to a 3-panel editorial triptych on desktop + full vertical portrait on mobile across 5 themed slides with zero-blank crossfade
+  - Upgraded `/gallery` with all 26 pre-wedding portraits + Proposal Collection under `Forest & Nature`, `Studio & Ankara`, `Fine Art`, and `The Proposal` tabs
+  - Paired `/story` hero trio & all 5 chapters with matching `aspect-[4/5]` pre-wedding and proposal portraits
+  - Updated OpenGraph / WhatsApp share preview image in `src/app/layout.tsx` to `studio-royal-couple.webp`
 
 ## Key Files & Recent Modifications
 - `src/app/api/admin/guests/route.ts`: Protected server-side endpoint for Admin guest listing

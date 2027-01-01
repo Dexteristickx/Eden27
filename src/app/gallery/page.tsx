@@ -5,107 +5,244 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, ZoomIn, Play, Camera } from "lucide-react";
 
+type GalleryCategory =
+  | "Forest & Nature"
+  | "Studio & Ankara"
+  | "Fine Art"
+  | "The Proposal";
+
 interface GalleryPhoto {
   src: string;
   caption: string;
-  category: "Portraits" | "The Question" | "Black & White";
-  spanClass?: string;
+  category: GalleryCategory;
   aspectClass?: string;
 }
 
 const photos: GalleryPhoto[] = [
+  // Pre-Wedding — Forest & Nature
+  {
+    src: "/images/prewedding/forest-forehead-embrace.webp",
+    caption: "Forehead to Forehead in the Forest",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-piggyback-joy.webp",
+    caption: "Pure Laughter & Joy",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-teal-walk.webp",
+    caption: "Walking Hand in Hand",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-teal-smile.webp",
+    caption: "Caught in Her Radiant Smile",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-teal-shoulder.webp",
+    caption: "Leaning Into Forever",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-leaf-walk.webp",
+    caption: "A Quiet Stroll Through the Trees",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-grass-seated.webp",
+    caption: "Golden Afternoon Together",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-playful-pose.webp",
+    caption: "Playful Moments in Magenta & Beige",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-log-couple.webp",
+    caption: "Editorial Portrait in the Woods",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-canopy-wide.webp",
+    caption: "Beneath the Forest Canopy",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-sunlit-close.webp",
+    caption: "Quiet Sunlit Embrace",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-bride-solo.webp",
+    caption: "Ololade — The Bride-to-Be",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/forest-groom-solo.webp",
+    caption: "Oluwadunsin — The Groom-to-Be",
+    category: "Forest & Nature",
+    aspectClass: "aspect-[2/3]",
+  },
+
+  // Pre-Wedding — Studio & Ankara
+  {
+    src: "/images/prewedding/studio-royal-couple.webp",
+    caption: "Ololade & Oluwadunsin — Royal Studio",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/studio-golden-ring.webp",
+    caption: "Golden Glow & The Engagement Ring",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/studio-over-shoulder-ring.webp",
+    caption: "A Radiant Glance Over His Shoulder",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/studio-beige-couple.webp",
+    caption: "Timeless Studio Elegance",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/studio-bride-solo.webp",
+    caption: "Grace in Magenta",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/studio-groom-solo.webp",
+    caption: "Dapper in Navy",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/ankara-couple-pampas.webp",
+    caption: "Matching Ankara & Warm Earth Tones",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/ankara-seated-laugh.webp",
+    caption: "Sharing a Laugh Together",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/ankara-fond-gaze.webp",
+    caption: "Eyes Only for Each Other",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/ankara-standing-classic.webp",
+    caption: "Classic Nigerian Heritage Portrait",
+    category: "Studio & Ankara",
+    aspectClass: "aspect-[2/3]",
+  },
+
+  // Fine Art
+  {
+    src: "/images/prewedding/fineart-amber-silhouette.webp",
+    caption: "Amber Silhouette — Written by God",
+    category: "Fine Art",
+    aspectClass: "aspect-[4/5]",
+  },
+  {
+    src: "/images/prewedding/fineart-bw-handkiss.webp",
+    caption: "A Gentle Promise in Black & White",
+    category: "Fine Art",
+    aspectClass: "aspect-[2/3]",
+  },
+  {
+    src: "/images/prewedding/studio-crimson-mood.webp",
+    caption: "Rembrandt Glow — Intimate Portrait",
+    category: "Fine Art",
+    aspectClass: "aspect-[2/3]",
+  },
+
+  // The Proposal Collection
   {
     src: "/images/proposal/couple-portrait-1.webp",
     caption: "Ololade & Oluwadunsin — Engaged",
-    category: "Portraits",
-    spanClass: "sm:col-span-2 lg:col-span-1 lg:row-span-2",
-    aspectClass: "aspect-[3/4] h-full",
+    category: "The Proposal",
+    aspectClass: "aspect-[3/4]",
   },
   {
     src: "/images/proposal/she-said-yes-ring.webp",
     caption: "She Said Yes! Showing Off the Ring",
-    category: "Portraits",
+    category: "The Proposal",
     aspectClass: "aspect-[3/4]",
   },
   {
     src: "/images/proposal/marry-me-wide-1.webp",
     caption: "In Front of 'Will You Marry Me'",
-    category: "The Question",
+    category: "The Proposal",
     aspectClass: "aspect-[4/3]",
   },
   {
     src: "/images/proposal/couple-portrait-2.webp",
     caption: "Warm Embrace After the 'Yes'",
-    category: "Portraits",
+    category: "The Proposal",
     aspectClass: "aspect-[3/4]",
   },
   {
     src: "/images/proposal/the-ring-box.webp",
     caption: "Presenting the Ring",
-    category: "The Question",
+    category: "The Proposal",
     aspectClass: "aspect-[3/4]",
   },
   {
     src: "/images/proposal/walking-in-bw.webp",
     caption: "Hand in Hand Into the Surprise",
-    category: "Black & White",
-    spanClass: "sm:col-span-2",
-    aspectClass: "aspect-[16/10]",
-  },
-  {
-    src: "/images/proposal/bride-entrance.webp",
-    caption: "That First Radiant Smile",
-    category: "The Question",
-    aspectClass: "aspect-[3/4]",
-  },
-  {
-    src: "/images/proposal/loving-gaze.webp",
-    caption: "A Promise for a Lifetime",
-    category: "The Question",
-    aspectClass: "aspect-[3/4]",
-  },
-  {
-    src: "/images/proposal/couple-selfie.webp",
-    caption: "Capturing Our First Selfie as Fiancés",
-    category: "Portraits",
-    aspectClass: "aspect-[3/4]",
+    category: "The Proposal",
+    aspectClass: "aspect-[4/3]",
   },
   {
     src: "/images/proposal/roses-gift-bw.webp",
     caption: "Roses for the Bride-to-Be",
-    category: "Black & White",
+    category: "The Proposal",
     aspectClass: "aspect-[4/3]",
-  },
-  {
-    src: "/images/proposal/smelling-roses.webp",
-    caption: "Taking in the Moment",
-    category: "The Question",
-    aspectClass: "aspect-[4/3]",
-  },
-  {
-    src: "/images/proposal/marry-me-wide-2.webp",
-    caption: "Pure Joy Together",
-    category: "The Question",
-    aspectClass: "aspect-[4/3]",
-  },
-  {
-    src: "/images/proposal/surprise-peek-bw.webp",
-    caption: "The First Peek at the Surprise",
-    category: "Black & White",
-    aspectClass: "aspect-[3/4]",
   },
   {
     src: "/images/proposal/proposal-details.webp",
     caption: "'Will You Marry Me?' Cake & Red Roses",
-    category: "The Question",
+    category: "The Proposal",
     aspectClass: "aspect-[3/4]",
   },
 ];
 
-const categories = ["All", "Portraits", "The Question", "Black & White"] as const;
+const categories = [
+  "All",
+  "Forest & Nature",
+  "Studio & Ankara",
+  "Fine Art",
+  "The Proposal",
+] as const;
 
 export default function Gallery() {
-  const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>("All");
+  const [activeCategory, setActiveCategory] =
+    useState<(typeof categories)[number]>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
@@ -156,13 +293,13 @@ export default function Gallery() {
           className="text-center mb-12"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs uppercase tracking-[0.25em] font-sans mb-4">
-            <Camera className="w-3.5 h-3.5" /> Curated Proposal Collection
+            <Camera className="w-3.5 h-3.5" /> Pre-Wedding &amp; Proposal Gallery
           </div>
           <h1 className="text-4xl md:text-6xl font-serif text-foreground mb-4">
-            The Proposal Moments
+            Our Moments Together
           </h1>
           <p className="text-lg text-foreground/75 max-w-2xl mx-auto mb-8">
-            Intimate portraits from the day Ololade said &ldquo;Yes!&rdquo; to forever with Oluwadunsin.
+            Curated pre-wedding portraits and intimate moments from the day Ololade said &ldquo;Yes!&rdquo; to Oluwadunsin.
           </p>
 
           {/* Featured Video Pill Button */}
@@ -197,7 +334,7 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Curated Editorial Grid */}
+        {/* Curated Editorial Masonry Grid */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {filteredPhotos.map((photo, index) => (
             <motion.button
@@ -207,9 +344,9 @@ export default function Gallery() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.06 }}
               className={`relative w-full ${
-                photo.aspectClass || "aspect-[3/4]"
+                photo.aspectClass || "aspect-[2/3]"
               } break-inside-avoid rounded-3xl overflow-hidden shadow-lg border border-primary/15 group cursor-pointer block text-left focus:outline-none focus:ring-2 focus:ring-primary`}
             >
               <Image
@@ -217,7 +354,7 @@ export default function Gallery() {
                 alt={photo.caption}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                 <span className="text-[11px] uppercase tracking-[0.2em] text-primary font-sans font-semibold mb-1">

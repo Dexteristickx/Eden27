@@ -14,7 +14,7 @@ const timelineEvents = [
     title: "Church Choir & The Alto/Tenor Debate",
     description:
       "We first crossed paths at church, where Oluwadunsin played the drums and keyboard and coordinated the choir. Our very first memorable interaction was a playful disagreement over vocal parts—Ololade insisted she was a tenor, while Oluwadunsin placed her in the alto section. Neither of us knew that small encounter was the opening line of a lifelong story.",
-    image: "/images/proposal/walking-in-bw.webp",
+    image: "/images/prewedding/forest-teal-smile.webp",
     caption: "From a choir rehearsal to walking into forever",
   },
   {
@@ -23,7 +23,7 @@ const timelineEvents = [
     title: "Search the Scriptures & Growing Together in Service",
     description:
       "A Bible assignment on the difference between wisdom, knowledge, and understanding sparked a deeper bond through mentorship and Search the Scriptures. Later, through The Youth Prays—where Ololade served as General Secretary and contributed to the media team—we built side by side in purpose, family devotions, and service.",
-    image: "/images/proposal/roses-gift-bw.webp",
+    image: "/images/prewedding/ankara-couple-pampas.webp",
     caption: "Rooted in faith, purpose, and shared service",
   },
   {
@@ -32,7 +32,7 @@ const timelineEvents = [
     title: "A Prayer Nudge & The Red Gown",
     description:
       "During fasting and prayer in 2022, Oluwadunsin sensed a quiet nudge: “Have you considered Sarah?” By 2023, our friendship deepened through honest conversations and support. Then at the October 2023 annual youth dinner, Ololade arrived in a stunning red gown—and for the first time, Oluwadunsin saw her not just as a sister in ministry, but as the woman who had captured his heart.",
-    image: "/images/proposal/loving-gaze.webp",
+    image: "/images/prewedding/studio-crimson-mood.webp",
     caption: "When friendship quietly blossomed into love",
   },
   {
@@ -50,7 +50,7 @@ const timelineEvents = [
     title: "The Road to #Eden'27 in Ibadan",
     description:
       "Before we became lovers, we became part of each other's becoming. On Saturday, February 20, 2027 at Seliat Hall, Felele Road, Ibadan, we step joyfully into covenant as husband and wife—celebrating a story written by God.",
-    image: "/images/proposal/marry-me-wide-1.webp",
+    image: "/images/prewedding/fineart-amber-silhouette.webp",
     caption: "Ololade & Oluwadunsin · #Eden'27",
   },
 ];
@@ -164,11 +164,11 @@ export default function OurStory() {
               <div className="lg:col-span-4 space-y-6">
                 <div className="relative aspect-[4/5] w-full rounded-t-full rounded-b-3xl overflow-hidden shadow-xl border-4 border-white/80">
                   <Image
-                    src="/images/proposal/couple-portrait-1.webp"
+                    src="/images/prewedding/forest-forehead-embrace.webp"
                     alt="Ololade and Oluwadunsin portrait"
                     fill
                     sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                     priority
                   />
                 </div>
@@ -226,12 +226,12 @@ export default function OurStory() {
                 </div>
               </div>
 
-              {/* Right Column: Ring & Embrace Portraits */}
+              {/* Right Column: Ring & Fine Art Portraits */}
               <div className="lg:col-span-4 space-y-6">
-                <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-xl border-4 border-white/80">
+                <div className="relative aspect-[4/5] w-full rounded-3xl overflow-hidden shadow-xl border-4 border-white/80">
                   <Image
-                    src="/images/proposal/the-ring-box.webp"
-                    alt="Presenting the engagement ring"
+                    src="/images/prewedding/fineart-bw-handkiss.webp"
+                    alt="Oluwadunsin kissing Ololade's hand"
                     fill
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover"
@@ -239,11 +239,11 @@ export default function OurStory() {
                 </div>
                 <div className="relative aspect-[4/5] w-full rounded-3xl overflow-hidden shadow-xl border-4 border-white/80">
                   <Image
-                    src="/images/proposal/couple-portrait-2.webp"
-                    alt="Ololade and Oluwadunsin close portrait"
+                    src="/images/prewedding/studio-golden-ring.webp"
+                    alt="Ololade and Oluwadunsin showing the engagement ring"
                     fill
                     sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
               </div>
@@ -343,13 +343,13 @@ export default function OurStory() {
                     isEven ? "md:order-1" : "md:order-2"
                   }`}
                 >
-                  <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border border-primary/20 group">
+                  <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border border-primary/20 group">
                     <Image
                       src={event.image}
                       alt={event.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-5">
                       <p className="text-white/90 font-serif italic text-sm">
