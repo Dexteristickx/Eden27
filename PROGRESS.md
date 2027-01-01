@@ -79,6 +79,10 @@ A modern, luxury, mobile-responsive wedding invitation and event website for Olu
   - Upgraded `/gallery` with all 26 pre-wedding portraits + Proposal Collection under `Forest & Nature`, `Studio & Ankara`, `Fine Art`, and `The Proposal` tabs
   - Paired `/story` hero trio & all 5 chapters with matching `aspect-[4/5]` pre-wedding and proposal portraits
   - Updated OpenGraph / WhatsApp share preview image in `src/app/layout.tsx` to `studio-royal-couple.webp`
+- [x] Phase 10 Gift The Couple Refinement:
+  - Removed 7 items (`Frying pans`, `Cooking pots`, `Cutlery set`, `Flask / thermos`, `Drinking glasses`, `Washing machine`, `Iron`)
+  - Updated `Blender` (`₦70,000`) and `Ceramic cookware` (`₦100,000`)
+  - Added 6 new items with realistic product-only WebP photos: `Pressure pot` (`₦60,000`), `Office table & workspace` (`₦180,000`), `PlayStation 5 (PS5)` (`₦850,000`), plus `Land`, `Car`, and `House` (with no fixed price — "Gift Any Amount")
 
 ## Key Files & Recent Modifications
 - `src/app/api/admin/guests/route.ts`: Protected server-side endpoint for Admin guest listing

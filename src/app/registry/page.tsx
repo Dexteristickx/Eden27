@@ -10,6 +10,7 @@ import {
   Home,
   Zap,
   Plane,
+  Heart,
   ArrowDown,
   Upload,
   Send,
@@ -20,6 +21,7 @@ import { siteConfig } from "@/config/site-config";
 
 type RegistryCategory =
   | "All"
+  | "Special Gifts"
   | "Honeymoon"
   | "Kitchen & Dining"
   | "Living Room"
@@ -29,7 +31,7 @@ type RegistryCategory =
 interface RegistryItem {
   name: string;
   qty: number;
-  price: string;
+  price?: string;
   category: Exclude<RegistryCategory, "All">;
   image?: string;
   fit?: "cover" | "contain";
@@ -53,7 +55,27 @@ const registryItems: RegistryItem[] = [
     image: "/images/registry/honeymoon-trip.webp",
   },
 
-  // Kitchen & Dining (12)
+  // Special / Milestone Gifts (No Fixed Price)
+  {
+    name: "Land",
+    qty: 1,
+    category: "Special Gifts",
+    image: "/images/registry/land.webp",
+  },
+  {
+    name: "Car",
+    qty: 1,
+    category: "Special Gifts",
+    image: "/images/registry/car.webp",
+  },
+  {
+    name: "House",
+    qty: 1,
+    category: "Special Gifts",
+    image: "/images/registry/house.webp",
+  },
+
+  // Kitchen & Dining
   {
     name: "Dinner set",
     qty: 1,
@@ -62,25 +84,19 @@ const registryItems: RegistryItem[] = [
     image: "/images/registry/dinner-set.webp",
   },
   {
-    name: "Cutlery set (Golden and silver)",
+    name: "Ceramic cookware",
     qty: 1,
-    price: "₦20,000",
+    price: "₦100,000",
     category: "Kitchen & Dining",
-    image: "/images/registry/cutlery-set.webp",
+    image: "/images/registry/ceramic-cookware.webp",
   },
   {
-    name: "Cooking pots",
+    name: "Pressure pot",
     qty: 1,
-    price: "₦50,000",
+    price: "₦60,000",
     category: "Kitchen & Dining",
-    image: "/images/registry/cooking-pots.webp",
-  },
-  {
-    name: "Frying pans",
-    qty: 1,
-    price: "₦18,000",
-    category: "Kitchen & Dining",
-    image: "/images/registry/frying-pans.webp",
+    image: "/images/registry/pressure-pot.webp",
+    fit: "contain",
   },
   {
     name: "Air fryer",
@@ -88,13 +104,6 @@ const registryItems: RegistryItem[] = [
     price: "₦90,000",
     category: "Kitchen & Dining",
     image: "/images/registry/air-fryer.webp",
-  },
-  {
-    name: "Ceramic cookware",
-    qty: 1,
-    price: "₦60,000",
-    category: "Kitchen & Dining",
-    image: "/images/registry/ceramic-cookware.webp",
   },
   {
     name: "Microwave with oven",
@@ -125,23 +134,15 @@ const registryItems: RegistryItem[] = [
     category: "Kitchen & Dining",
     image: "/images/registry/dish-rack.webp",
   },
-  {
-    name: "Drinking glasses",
-    qty: 1,
-    price: "₦12,000",
-    category: "Kitchen & Dining",
-    image: "/images/registry/drinking-glasses.webp",
-  },
-  {
-    name: "Flask / thermos",
-    qty: 1,
-    price: "₦15,000",
-    category: "Kitchen & Dining",
-    image: "/images/registry/flask-thermos.webp",
-    fit: "contain",
-  },
 
-  // Living Room (3)
+  // Living Room & Home Office
+  {
+    name: "Office table & workspace",
+    qty: 1,
+    price: "₦180,000",
+    category: "Living Room",
+    image: "/images/registry/office-workspace.webp",
+  },
   {
     name: "Curtains",
     qty: 1,
@@ -165,15 +166,7 @@ const registryItems: RegistryItem[] = [
     fit: "contain",
   },
 
-  // Cleaning & Laundry (3)
-  {
-    name: "Iron",
-    qty: 1,
-    price: "₦30,000",
-    category: "Cleaning & Laundry",
-    image: "/images/registry/iron.webp",
-    fit: "contain",
-  },
+  // Cleaning & Laundry
   {
     name: "Ironing board",
     qty: 1,
@@ -182,16 +175,15 @@ const registryItems: RegistryItem[] = [
     image: "/images/registry/ironing-board.webp",
     fit: "contain",
   },
-  {
-    name: "Washing machine",
-    qty: 1,
-    price: "₦200,000",
-    category: "Cleaning & Laundry",
-    image: "/images/registry/washing-machine.webp",
-    fit: "contain",
-  },
 
-  // Electronics & Appliances (4)
+  // Electronics & Appliances
+  {
+    name: "PlayStation 5 (PS5)",
+    qty: 1,
+    price: "₦850,000",
+    category: "Electronics & Appliances",
+    image: "/images/registry/playstation-5.webp",
+  },
   {
     name: "Refrigerator / freezer",
     qty: 1,
@@ -211,7 +203,7 @@ const registryItems: RegistryItem[] = [
   {
     name: "Blender",
     qty: 1,
-    price: "₦55,000",
+    price: "₦70,000",
     category: "Electronics & Appliances",
     image: "/images/registry/blender.webp",
     fit: "contain",
@@ -220,6 +212,7 @@ const registryItems: RegistryItem[] = [
 
 const categories: RegistryCategory[] = [
   "All",
+  "Special Gifts",
   "Honeymoon",
   "Kitchen & Dining",
   "Living Room",
@@ -230,6 +223,8 @@ const categories: RegistryCategory[] = [
 function getCategoryIcon(category: RegistryItem["category"], large = false) {
   const cls = large ? "w-10 h-10 text-primary/70" : "w-3.5 h-3.5 text-primary";
   switch (category) {
+    case "Special Gifts":
+      return <Heart className={cls} />;
     case "Honeymoon":
       return <Plane className={cls} />;
     case "Kitchen & Dining":
@@ -263,7 +258,7 @@ export default function Registry() {
 
   const handleGiftClick = (item: RegistryItem) => {
     setItemGifted(item.name);
-    setAmountPaid(item.price.replace(/[^\d,]/g, ""));
+    setAmountPaid(item.price ? item.price.replace(/[^\d,]/g, "") : "");
     const el = document.getElementById("cash-gift-accounts");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
@@ -394,12 +389,25 @@ export default function Registry() {
 
               <div className="px-5 pb-5 pt-3 mt-2 border-t border-foreground/10 flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-foreground/50 block">
-                    Est. Price
-                  </span>
-                  <span className="text-lg font-serif font-bold text-primary">
-                    {item.price}
-                  </span>
+                  {item.price ? (
+                    <>
+                      <span className="text-[11px] uppercase tracking-wider text-foreground/50 block">
+                        Est. Price
+                      </span>
+                      <span className="text-lg font-serif font-bold text-primary">
+                        {item.price}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-[11px] uppercase tracking-wider text-foreground/50 block">
+                        Contribution
+                      </span>
+                      <span className="text-sm font-serif font-semibold text-primary">
+                        Gift Any Amount
+                      </span>
+                    </>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -536,7 +544,7 @@ export default function Registry() {
                       <option value="Cash Gift">Cash Gift (General)</option>
                       {registryItems.map((i) => (
                         <option key={i.name} value={i.name}>
-                          {i.name} ({i.price})
+                          {i.price ? `${i.name} (${i.price})` : i.name}
                         </option>
                       ))}
                     </select>
